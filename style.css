@@ -336,7 +336,7 @@ footer.site { margin-top: 0; border-top: 1px solid var(--line); background: var(
 .mp-nav { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-around; padding: 4cqw 0 6cqw; background: rgba(16,7,42,.92); border-top: 1px solid rgba(255,255,255,.1); }
 .mp-nav span { width: 6cqw; height: 6cqw; border-radius: 2cqw; border: 2px solid rgba(255,255,255,.35); }
 .mp-nav .on { border-color: var(--gold); background: rgba(255,149,3,.25); }
-.you { position: absolute; left: 47%; top: 50%; width: 5cqw; height: 5cqw; margin: -2.5cqw; border-radius: 50%; background: #3ea2ff; border: 2px solid #fff; box-shadow: 0 0 0 4cqw rgba(62,162,255,.18); }
+.mp-screen .you { position: absolute; left: 47%; top: 50%; width: 5cqw; height: 5cqw; margin: -2.5cqw; border-radius: 50%; background: #3ea2ff; border: 2px solid #fff; box-shadow: 0 0 0 4cqw rgba(62,162,255,.18); }
 .pin { position: absolute; left: var(--x); top: var(--y); width: 11cqw; height: 11cqw; margin: -11cqw 0 0 -5.5cqw; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); transform-origin: 50% 50%;
   background: linear-gradient(135deg, var(--gold), var(--pink)); box-shadow: 0 6px 14px rgba(0,0,0,.5); display: grid; place-items: center; }
 .pin img { width: 62%; transform: rotate(45deg); }
@@ -361,7 +361,7 @@ footer.site { margin-top: 0; border-top: 1px solid var(--line); background: var(
   .pin { animation: hz-pin 16s ease-in-out infinite both; }
   .pin::after { animation: hz-ring 16s ease-out infinite both; }
   .pop.k2, .pin.k2, .pin.k2::after { animation-delay: 4s; } .pop.k3, .pin.k3, .pin.k3::after { animation-delay: 8s; } .pop.k4, .pin.k4, .pin.k4::after { animation-delay: 12s; }
-  .you { animation: hz-you 2.6s ease-out infinite; }
+  .mp-screen .you { animation: hz-you 2.6s ease-out infinite; }
 }
 @keyframes hz-pop {
   0% { opacity: 0; transform: translate(-50%, -100%) scale(.1); }
@@ -538,3 +538,138 @@ footer.site { margin-top: 0; border-top: 1px solid var(--line); background: var(
     linear-gradient(180deg, rgba(25,12,54,.4) 0%, rgba(25,12,54,.15) 30%, rgba(25,12,54,.35) 75%, var(--bg) 100%); }
 }
 .video-hero .eyebrow { background: rgba(16,7,42,.6); border-color: rgba(255,255,255,.28); color: #fff; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+
+/* v14: one section, one screen. Menu links land exactly under the header, and each linked section is sized to fit
+   the screen it opens on: compact layouts on laptops, swipeable rows on phones. */
+:root { --hdr: 73px; }
+@media (max-width: 760px) { :root { --hdr: 104px; } }
+[id] { scroll-margin-top: var(--hdr); }
+.fit { min-height: calc(100vh - var(--hdr)); min-height: calc(100svh - var(--hdr)); display: flex; flex-direction: column; justify-content: center; }
+@media (min-width: 761px) {
+  section.band.fit { padding: 40px 0; }
+  .fit .center h2 { font-size: clamp(34px, 3.6vw, 50px); }
+  .fit .center .lead { margin-top: 10px; font-size: 17px; }
+  .fit .kicker { margin-bottom: 8px; }
+  /* HAPPZ AI */
+  #ai .ai-grid { margin-top: 28px; gap: 24px; }
+  #ai .honest { margin-top: 8px; }
+  #ai .console { padding: 16px; }
+  #ai .msg { padding: 11px 14px; font-size: 14.5px; }
+  #ai .result { padding: 8px; margin-top: 8px; } #ai .r-art { width: 42px; height: 42px; }
+  #ai .card { padding: 20px; } #ai .card .tile { width: 40px; height: 40px; margin-bottom: 12px; } #ai .card p { font-size: 14px; margin-top: 6px; }
+  #ai .cards.two { gap: 14px; }
+  #ai .principle { margin-top: 20px; padding: 12px 18px; font-size: 14.5px; }
+  /* Platform: four groups side by side */
+  #platform .legend { margin-top: 14px; font-size: 13px; }
+  #platform .universe { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 24px; }
+  #platform .group { padding: 16px; }
+  #platform .g-title { font-size: 16px; gap: 8px; } #platform .g-title small { display: block; width: 100%; font-size: 11px; }
+  #platform .tiles { grid-template-columns: 1fr; gap: 6px; margin-top: 12px; }
+  #platform .tiles li { min-height: 40px; padding: 6px 26px 6px 10px; font-size: 13.5px; }
+  #platform .tiles li .icon { width: 17px; height: 17px; }
+  /* Every screen */
+  #screens .stage { max-width: 1000px; margin-top: 20px; }
+  #screens .stage-note { margin-top: 10px; }
+  /* Inside the app: the three screens side by side */
+  #discover .features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; align-items: start; margin-top: 24px; }
+  #discover .feature, #discover .feature:first-of-type { grid-template-columns: 1fr; gap: 14px; margin-top: 0; }
+  #discover .feature.flip .media { order: 0; }
+  #discover .feature .media { padding: 0; }
+  #discover .feature .phone { width: 190px; padding: 7px; border-radius: 32px; } #discover .feature .phone img { border-radius: 26px; }
+  #discover .feature h2 { font-size: 26px; }
+  #discover .feature .lead { display: none; }
+  #discover .feature .kicker { margin-bottom: 4px; }
+  #discover .ticks { margin-top: 10px; } #discover .ticks li { margin-top: 6px; font-size: 14px; line-height: 1.45; } #discover .ticks .icon { width: 18px; height: 18px; }
+}
+/* Phones: long grids become swipeable rows so each section stays about one screen. */
+@media (max-width: 760px) {
+  .swipe { display: flex !important; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin-left: -16px; margin-right: -16px; padding: 4px 16px 12px; scrollbar-width: none; }
+  .swipe::-webkit-scrollbar { display: none; }
+  .swipe > * { flex: 0 0 84%; scroll-snap-align: center; margin-top: 0 !important; }
+  section.band.fit { padding: 40px 0; }
+  #ai .ai-grid { margin-top: 24px; gap: 16px; }
+  #platform .universe { margin-top: 20px; }
+  #platform .tiles { grid-template-columns: 1fr; }
+  #platform .tiles li { min-height: 44px; }
+  #discover .feature, #discover .feature:first-of-type { grid-template-columns: 1fr; gap: 12px; }
+  #discover .feature .phone { width: 220px; }
+  #discover .feature .lead { font-size: 15px; }
+  .swipe-hint { display: block; text-align: center; margin: 4px 0 0; font-size: 13px; color: var(--ink-3); }
+}
+.swipe-hint { display: none; }
+.honest-inline { display: block; margin-top: 4px; font-style: normal; font-size: 13px; color: var(--ink-3); }
+@media (min-width: 761px) {
+  /* AI cards as compact rows beside the example chat */
+  #ai .ai-cards { grid-template-columns: 1fr; gap: 10px; }
+  #ai .ai-cards .card { display: grid; grid-template-columns: 40px 1fr; column-gap: 14px; padding: 14px 16px; }
+  #ai .ai-cards .card .tile { grid-row: 1 / span 3; margin: 0; }
+  #ai .ai-cards .card .label { margin-bottom: 2px; font-size: 11px; }
+  #ai .ai-cards .card h3 { font-size: 17px; }
+  #ai .ai-cards .card p { margin-top: 4px; font-size: 13.5px; line-height: 1.5; }
+  #ai .principle { font-size: 14px; }
+  /* Platform tiles a touch tighter */
+  #platform .tiles { gap: 4px; }
+  #platform .tiles li { min-height: 36px; padding-top: 4px; padding-bottom: 4px; }
+  #platform .center .lead { max-width: 70ch; }
+  /* App screens a touch smaller */
+  #discover .feature .phone { width: 170px; }
+  #discover .ticks li { font-size: 13.5px; }
+}
+/* Shorter laptop screens (e.g. 1366×768): drop the section intros' second line and shrink the visuals a little more. */
+@media (min-width: 761px) and (max-height: 820px) {
+  section.band.fit { padding: 24px 0; }
+  .fit .center .lead { display: none; }
+  #ai .console .why, #ai .console .sample { display: none; }
+  #ai .ai-cards .card p { font-size: 13px; }
+  #platform .tiles li { min-height: 32px; font-size: 13px; }
+  #screens .stage { max-width: 860px; }
+  #discover .feature .phone { width: 150px; }
+  #discover .ticks li { margin-top: 4px; }
+}
+@media (min-width: 761px) {
+  #ai .ai-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  #ai .ai-cards .card { grid-template-columns: 36px 1fr; column-gap: 12px; padding: 14px; align-content: start; }
+  #ai .ai-cards .card .tile { width: 36px; height: 36px; border-radius: 11px; grid-row: 1 / span 2; }
+  #ai .ai-cards .card .tile .icon { width: 18px; height: 18px; }
+  #ai .ai-cards .card h3 { font-size: 15.5px; line-height: 1.3; }
+  #ai .ai-cards .card p { grid-column: 1 / -1; font-size: 13px; line-height: 1.45; margin-top: 8px; }
+  #ai .center h2 { font-size: clamp(32px, 3.2vw, 46px); }
+  #ai .center .lead { font-size: 16px; max-width: 70ch; }
+  #ai .ai-grid { grid-template-columns: 1fr 1.1fr; align-items: stretch; }
+}
+@media (min-width: 761px) { #ai.fit { padding: 26px 0; } #ai .principle { margin-top: 16px; } }
+@media (max-width: 760px) {
+  .swipe-hint { display: block; }
+  .fit .center h2 { font-size: 34px; }
+  .fit .center .lead { font-size: 15px; line-height: 1.55; margin-top: 10px; }
+  section.band.fit { padding: 28px 0; }
+  #platform .legend { font-size: 12.5px; gap: 4px 14px; margin-top: 12px; }
+  #platform .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  #platform .tiles li { min-height: 40px; padding: 6px 22px 6px 8px; font-size: 12.5px; gap: 6px; }
+  #platform .tiles li .icon { width: 16px; height: 16px; }
+  #platform .tiles li .st { right: 8px; }
+  #platform .group { padding: 14px; }
+  #ai .console .why, #ai .console .sample { display: none; }
+  #ai .msg { font-size: 14px; padding: 10px 12px; }
+  #ai .principle { margin-top: 14px; font-size: 13.5px; padding: 12px 14px; }
+  #discover .feature .phone { width: 170px; }
+  #discover .ticks li { font-size: 14px; margin-top: 6px; }
+  #screens .stage { aspect-ratio: 390 / 400; }
+}
+@media (min-width: 761px) { #ai .ai-grid > .principle { grid-column: 1 / -1; margin: 4px auto 0; } }
+@media (max-width: 760px) {
+  /* HAPPZ AI on phones: one swipeable row of panels (example chat, the four tools, the principle). */
+  #ai .ai-grid.swipe-phone { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 20px -16px 0; padding: 4px 16px 12px; scrollbar-width: none; align-items: stretch; }
+  #ai .ai-grid.swipe-phone::-webkit-scrollbar { display: none; }
+  #ai .ai-grid.swipe-phone > * { flex: 0 0 86%; scroll-snap-align: center; margin: 0 !important; }
+  #ai .ai-grid.swipe-phone > .ai-cards { display: contents; }
+  #ai .ai-grid.swipe-phone .ai-cards > .card { flex: 0 0 86%; scroll-snap-align: center; margin: 0; }
+  #ai .ai-grid.swipe-phone > .principle { display: block; }
+  #ai .console .result:nth-of-type(2) { display: none; }
+  /* Inside the app on phones: the screen and one line each */
+  #discover .feature .ticks { display: none; }
+  #discover .feature .lead { display: block; font-size: 14.5px; margin-top: 6px; }
+  #discover .feature h2 { font-size: 24px; }
+}
+@media (max-width: 760px) and (max-height: 900px) { .fit .center .lead { display: none; } .fit .center h2 { margin-bottom: 4px; } }
+@media (max-width: 760px) { #discover .feature .phone { width: 155px; } #discover .feature h2 { font-size: 22px; } #discover.fit { padding: 22px 0; } }
