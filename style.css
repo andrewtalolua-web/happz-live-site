@@ -697,3 +697,44 @@ footer.site { margin-top: 0; border-top: 1px solid var(--line); background: var(
 .center-actions { justify-content: center; margin-top: 18px; }
 
 @media (max-width: 560px) { .hide-sm { display: none; } .hero-ask .hit { font-size: 13px; } }
+
+/* Search-first home (founder's mockup, 4 Dec 2026): "What's on near you?" + Ask HAPPZ bar + chips + example results. */
+.hero-search { text-align: center; }
+.hero-search h1 { font-size: clamp(44px, 9vw, 112px); line-height: 1; margin: 0 0 10px; color: #fff; }
+.hero-sub { font-size: clamp(18px, 2.6vw, 30px); font-weight: 600; color: #fff; margin: 0 0 24px; }
+.askbar { display: flex; align-items: center; gap: 10px; max-width: 1060px; margin: 0 auto; padding: 8px 8px 8px 22px; background: #fff; border-radius: 999px; box-shadow: 0 18px 50px -18px rgba(0,0,0,.6); }
+.askbar > .icon { width: 26px; height: 26px; color: #1a0d2e; flex: none; }
+.askbar input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; font-size: clamp(15px, 1.9vw, 22px); color: #1a0d2e; padding: 12px 0; }
+.askbar input::placeholder { color: #5b5470; }
+.askbar:focus-within { box-shadow: 0 0 0 3px var(--cyan), 0 18px 50px -18px rgba(0,0,0,.6); }
+.askbar .button { min-height: 56px; padding: 0 26px; font-size: clamp(16px, 1.9vw, 22px); font-weight: 700; flex: none; }
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 20px auto 0; }
+.chip { min-height: 44px; padding: 0 22px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.85); background: rgba(16,7,42,.35); color: #fff; font: inherit; font-weight: 600; font-size: 16px; cursor: pointer; }
+.chip:hover, .chip:focus-visible { background: rgba(255,255,255,.14); }
+.button.outline { background: transparent; color: var(--gold); border: 1.5px solid var(--gold); box-shadow: none; }
+.results-band { padding-top: 36px; }
+.results-head { display: flex; align-items: baseline; gap: 14px; }
+.results-head h2 { margin: 0; font-size: clamp(22px, 2.6vw, 32px); }
+.demo-tag { padding-left: 14px; border-left: 1px solid var(--line-2); color: var(--ink-2); font-size: 15px; }
+.ask-note { margin: 10px 0 0; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--line-2); background: rgba(255,255,255,.05); color: var(--ink); }
+.ask-note a { color: var(--gold); font-weight: 600; }
+.result-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 18px; }
+.rcard { background: #fff; color: #1a0d2e; border-radius: 16px; overflow: hidden; }
+.rcard img { display: block; width: 100%; height: auto; aspect-ratio: 484 / 233; object-fit: cover; }
+.rcard .rc-body { padding: 14px 18px 16px; }
+.rcard h3 { margin: 0 0 4px; font-size: 22px; line-height: 1.2; color: #1a0d2e; }
+.rcard p { display: flex; justify-content: space-between; gap: 10px; margin: 0; font-size: 16px; color: #4a4360; }
+.rcard p b { color: #1a0d2e; white-space: nowrap; }
+@media (max-width: 760px) {
+  .result-cards { grid-template-columns: 1fr; }
+  .askbar { padding: 6px 6px 6px 14px; gap: 6px; }
+  .askbar > .icon { width: 20px; height: 20px; }
+  .askbar .button { min-height: 48px; padding: 0 16px; }
+  .chip { font-size: 15px; padding: 0 16px; }
+}
+/* Search-first home: shorter, darker hero so the example results show on the first screen (as in the mockup). */
+.video-hero:has(.hero-search) { min-height: 0; height: auto; padding: clamp(72px, 12vh, 140px) 0 clamp(40px, 7vh, 80px); }
+.video-hero:has(.hero-search) .hero-wash { background: linear-gradient(180deg, rgba(22,8,44,.72) 0%, rgba(22,8,44,.55) 45%, rgba(22,8,44,.88) 100%); }
+.video-hero:has(.hero-search) + .results-band { padding-top: 28px; }
+.hero-search ~ .scroll-cue, .video-hero:has(.hero-search) .scroll-cue { display: none; }
+@media (max-width: 560px) { .askbar .button { font-size: 16px; padding: 0 14px; } .askbar input { font-size: 15px; } }

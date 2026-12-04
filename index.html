@@ -52,14 +52,12 @@
 <header class="site"><div class="wrap">
   <a class="brand" href="index.html"><img src="img/logo.svg" alt="HAPPZ home" width="112" height="44"></a>
   <nav class="main" aria-label="Main"><ul>
-    <li><a href="index.html" aria-current="page">Home</a></li>
+    <li><a href="#results">Explore</a></li>
     <li><a href="index.html#ai">HAPPZ AI</a></li>
-    <li><a href="index.html#platform">Platform</a></li>
     <li><a href="organisers.html">For organisers</a></li>
     <li><a href="about.html">About</a></li>
-    <li><a href="contact.html">Contact</a></li>
   </ul></nav>
-  <a class="button small" href="contact.html">Enquire<span class="hide-sm"> about the pilot</span></a>
+  <a class="button small outline" href="contact.html">Enquire<span class="hide-sm"> about the pilot</span></a>
 </div></header>
 <main id="main">
 
@@ -69,25 +67,35 @@
     <div class="vcol c2b"><video autoplay muted loop playsinline preload="none"><source src="img/hero-concert2-sm.mp4" type="video/mp4" media="(max-width: 760px) and (prefers-reduced-motion: no-preference)"><source src="img/hero-concert2-wide.mp4" type="video/mp4" media="(min-width: 761px) and (prefers-reduced-motion: no-preference)"></video></div>
   </div>
   <div class="hero-wash" aria-hidden="true"></div>
-  <div class="wrap hero-copy">
-    <span class="eyebrow"><span class="dot pulse" aria-hidden="true"></span>Private pilot in preparation · Inner West, Sydney</span>
-    <h1 id="hero-h"><span class="h-line">Find what&rsquo;s on</span> <span class="h-line grad">near you this weekend.</span></h1>
-    <p class="lead">Where communities come together. Markets, family days, live music, sport and council events in the Inner West, straight from the people who run them. Just ask.</p>
-    <div class="hero-ask" role="img" aria-label="An example search on HAPPZ. The question: something for the kids this weekend under fifty dollars for all of us. HAPPZ found Family Fun Day in the Park, free, and a Kids' Lantern-Making Workshop, ten dollars a child. Invented sample listings.">
-      <div class="q"><svg class="icon"><use href="#i-search"/></svg>Something for the kids this weekend under $50 for all of us</div>
-      <div class="a">
-        <span class="hit"><b>Family Fun Day in the Park</b> Sun · 10 am · Free</span>
-        <span class="hit"><b>Kids&rsquo; Lantern-Making Workshop</b> Sun · 10 am · $10 a child</span>
-      </div>
-      <p class="hero-ask-foot"><svg class="icon"><use href="#i-spark"/></svg>Powered by HAPPZ AI <span>· example with invented listings</span></p>
-    </div>
-    <div class="actions">
-      <a class="button" href="contact.html">Enquire about the pilot <svg class="icon"><use href="#i-arrow"/></svg></a>
-      <a class="button ghost" href="#pilot">What you can try</a>
+  <div class="wrap hero-copy hero-search">
+    <h1 id="hero-h">What&rsquo;s on near you?</h1>
+    <p class="hero-sub">Find local events with Ask HAPPZ AI.</p>
+    <form class="askbar" id="askbar" action="#results" role="search" aria-label="Ask HAPPZ">
+      <label class="sr" for="ask-q">Ask HAPPZ what&rsquo;s on</label>
+      <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+      <input id="ask-q" name="q" type="text" autocomplete="off" placeholder="What&rsquo;s free for the kids this weekend near Newtown?">
+      <button type="submit" class="button">Ask HAPPZ <svg class="icon" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
+    </form>
+    <div class="chips" role="group" aria-label="Quick questions">
+      <button type="button" class="chip" data-q="What&rsquo;s on tonight?">Tonight</button>
+      <button type="button" class="chip" data-q="What&rsquo;s on this weekend?">This weekend</button>
+      <button type="button" class="chip" data-q="Free events near me">Free events</button>
+      <button type="button" class="chip" data-q="Family friendly things to do this weekend">Family friendly</button>
     </div>
   </div>
   <a class="scroll-cue" href="#screens"><span class="sr">Scroll to see HAPPZ on every screen</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
 </section>
+
+<section class="band results-band" id="results" aria-labelledby="results-h"><div class="wrap">
+  <div class="results-head"><h2 id="results-h">Example results</h2><span class="demo-tag">Demo listings</span></div>
+  <p class="ask-note" id="ask-note" hidden>Ask HAPPZ opens to everyone when HAPPZ launches. During the private pilot, these are example listings. <a href="contact.html">Enquire about the pilot</a>.</p>
+  <div class="result-cards">
+    <article class="rcard"><img src="img/demo-family-fun.jpg" alt="Children playing with a parachute at a park family day" loading="lazy" width="484" height="233"><div class="rc-body"><h3>Family Fun in the Park</h3><p><span>Sat, 10 am · Newtown</span><b>Free</b></p></div></article>
+    <article class="rcard"><img src="img/demo-twilight-market.jpg" alt="An evening market with lit stalls and a crowd" loading="lazy" width="483" height="233"><div class="rc-body"><h3>Twilight Makers Market</h3><p><span>Sat, 5 pm · Marrickville</span><b>Free entry</b></p></div></article>
+    <article class="rcard"><img src="img/demo-lantern-workshop.jpg" alt="A child painting a paper lantern at a workshop" loading="lazy" width="483" height="233"><div class="rc-body"><h3>Kids&rsquo; Lantern Workshop</h3><p><span>Sun, 11 am · Enmore</span><b>$10 per child</b></p></div></article>
+  </div>
+  <p class="sample">Illustrative listings and photos, not real events.</p>
+</div></section>
 
 <section class="band pilot-band" id="pilot" aria-labelledby="pilot-h"><div class="wrap">
   <div class="center">
@@ -388,5 +396,13 @@
   </div>
   <div class="foot-base"><span>&copy; 2026 HAPPZ PTY LTD (ABN 23 688 324 521). All rights reserved.</span><span>HAPPZ Live is in development.</span></div>
 </div></footer>
+<script>
+(function () {
+  var f = document.getElementById("askbar"), q = document.getElementById("ask-q"), note = document.getElementById("ask-note");
+  function show() { note.hidden = false; document.getElementById("results").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
+  f.addEventListener("submit", function (e) { e.preventDefault(); show(); });
+  document.querySelectorAll(".chip[data-q]").forEach(function (b) { b.addEventListener("click", function () { q.value = b.getAttribute("data-q"); q.focus(); }); });
+})();
+</script>
 </body>
 </html>
