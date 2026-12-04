@@ -1,0 +1,76 @@
+/* The App page (app.html, 5 Dec 2026). Loaded after next.css; uses its tokens (--bg, --gold, --line, --panel …). */
+
+/* Availability states: anything marked data-only shows only in the states it lists. Works without JavaScript. */
+[data-only] { display: none !important; }
+body[data-app-state="before"] [data-only~="before"],
+body[data-app-state="testflight"] [data-only~="testflight"],
+body[data-app-state="appstore"] [data-only~="appstore"] { display: revert !important; }
+body[data-app-state="before"] .fcta [data-only~="before"],
+body[data-app-state="testflight"] .fcta [data-only~="testflight"],
+body[data-app-state="appstore"] .fcta [data-only~="appstore"],
+body[data-app-state="appstore"] .iphone .store-btn { display: inline-flex !important; }
+.store-btn[aria-disabled="true"] { opacity: .6; cursor: not-allowed; }
+
+/* Preview ribbon (local copies only, js/app-state.js) */
+.state-preview { position: sticky; top: 68px; z-index: 39; margin: 0; padding: 10px 16px; text-align: center; font: 600 13px/1.4 var(--mono); color: #1a0d00; background: var(--gold); }
+
+/* Hero */
+.app-hero .wrap { grid-template-columns: 1.15fr .85fr; align-items: center; }
+.app-hero .pill b { margin-right: 2px; }
+.can-do { list-style: none; margin: 26px 0 0; padding: 0; display: grid; gap: 14px; max-width: 560px; }
+.can-do li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: start; color: var(--ink-2); font-size: 17px; line-height: 1.55; }
+.can-do strong { color: var(--ink); font-weight: 600; }
+.can-do svg { width: 22px; height: 22px; margin-top: 2px; fill: none; stroke: var(--gold); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.hero-phone { margin: 0; justify-self: center; text-align: center; }
+.hero-phone .phone { width: 290px; margin: 0 auto; }
+figcaption, .shot-cap { margin-top: 14px; font-size: 13px; color: var(--ink-3); }
+.tag { display: inline-block; margin-right: 6px; padding: 4px 8px; border-radius: 999px; font: 600 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--gold); background: rgba(255,149,3,.14); }
+
+/* Ways in */
+.ways { margin-top: 40px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.way { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 28px 24px; border-radius: 20px; border: 1px solid var(--line); background: var(--panel); }
+.way h3 { margin: 4px 0 0; font-size: 22px; }
+.way p { margin: 0; color: var(--ink-2); font-size: 15.5px; }
+.way .btn { margin-top: auto; }
+.way .dest { font-size: 13px; color: var(--ink-3); display: flex; gap: 6px; align-items: flex-start; }
+.way .dest svg { flex: none; width: 14px; height: 14px; margin-top: 3px; fill: none; stroke: currentColor; stroke-width: 2; }
+
+.iphone { margin-top: 16px; padding: 28px 28px; border-radius: 20px; border: 1px solid var(--line-2); background: linear-gradient(120deg, rgba(123,92,255,.16), rgba(255,149,3,.06)); }
+.iphone h3 { margin: 12px 0 8px; font-size: 22px; }
+.iphone p { margin: 0 0 8px; color: var(--ink-2); max-width: 760px; }
+.iphone .fine { font-size: 14px; color: var(--ink-3); }
+.iphone .fine a, .way .dest a, .help3 a, .steps-tf a { color: var(--gold); }
+.steps-tf { margin: 8px 0 12px; padding-left: 22px; color: var(--ink-2); display: grid; gap: 10px; max-width: 760px; }
+.steps-tf strong { color: var(--ink); }
+.steps-tf a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600; }
+.steps-tf a svg, .help3 a svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; }
+
+/* Three screens */
+.screens3 { list-style: none; margin: 44px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.screens3 li { text-align: center; }
+.screens3 .phone { width: 100%; max-width: 270px; margin: 0 auto 18px; }
+.screens3 .n { font: 600 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+.screens3 p { margin: 8px auto 0; max-width: 280px; color: var(--ink-2); font-size: 15.5px; }
+#screens > .wrap > .fine, #screens .fine { margin-top: 26px; font-size: 13px; color: var(--ink-3); text-align: center; }
+
+.swipe-hint { display: none; }
+@media (max-width: 900px) { .swipe-hint { display: inline; } }
+
+/* Support */
+.help3 { margin-top: 40px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.help3 article { padding: 26px 24px; border-radius: 20px; border: 1px solid var(--line); background: var(--panel); }
+.help3 article > svg { width: 26px; height: 26px; fill: none; stroke: var(--gold); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.help3 h3 { margin: 10px 0 8px; font-size: 19px; }
+.help3 p { margin: 0 0 10px; color: var(--ink-2); font-size: 15px; }
+.help3 a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600; }
+.help3 p a { min-height: 0; display: inline; }
+
+@media (max-width: 900px) {
+  .app-hero .wrap { grid-template-columns: 1fr; }
+  .ways, .help3 { grid-template-columns: 1fr; }
+  /* Phones: the three screens become a swipeable row (keyboard: focus the row, then use the arrow keys). */
+  .screens3 { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 76%; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 12px; overscroll-behavior-x: contain; }
+  .screens3 li { scroll-snap-align: center; }
+  .screens3:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; border-radius: 12px; }
+  .hero-phone .phone { width: 250px; }
+}

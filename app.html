@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The HAPPZ Live app | HAPPZ Live</title>
+<meta name="description" content="HAPPZ Live, in your pocket. Ask what&rsquo;s on nearby, find an event that fits, and book on the organiser&rsquo;s own page. Try Ask HAPPZ now; invited testers can open the web pilot on their phone; the iPhone app is in preparation.">
+<link rel="canonical" href="https://happz.live/app.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://happz.live/app.html">
+<meta property="og:title" content="HAPPZ Live, in your pocket">
+<meta property="og:site_name" content="HAPPZ Live">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="pages.css">
+<link rel="stylesheet" href="next.css">
+<link rel="stylesheet" href="app.css">
+<meta name="theme-color" content="#08060f">
+</head>
+<!--
+  App availability state. ONE place to change, in body's data-app-state:
+    before     = before TestFlight (live today): public demo, web pilot for invited testers, iPhone "in preparation".
+    testflight = private TestFlight: how invited testers install; demo and web pilot stay.
+    appstore   = public App Store: the Download button, once data-app-store-url holds the verified listing link.
+  The other states can be previewed on a local copy only: app.html?state=testflight (js/app-state.js).
+-->
+<body class="flag app-page" data-app-state="before" data-app-store-url="">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><img src="img/logo.svg" alt="HAPPZ home" width="104" height="41"></a>
+  <nav aria-label="Main"><ul>
+    <li><a href="index.html#engine">How it works</a></li>
+    <li><a href="organisers.html">For organisers</a></li>
+    <li><a href="index.html#pilot">The pilot</a></li>
+    <li><a href="ai.html">HAPPZ AI</a></li>
+    <li><a href="app.html" aria-current="page">App</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul></nav>
+  <a class="btn line sm" href="contact.html">Enquire</a>
+</div></header>
+
+<p class="state-preview" id="state-preview" hidden></p>
+
+<main id="main">
+<!-- 1. Hero -->
+<section class="fhero app-hero" aria-labelledby="hero-h">
+  <div class="wrap">
+    <div>
+      <p class="pill">
+        <b data-only="before">Web pilot</b><b data-only="testflight">TestFlight</b><b data-only="appstore">App Store</b>
+        <span data-only="before">Today on your phone&rsquo;s browser &middot; iPhone app in preparation</span>
+        <span data-only="testflight">Invited testers: web pilot and iPhone (TestFlight)</span>
+        <span data-only="appstore">Now on the App Store in Australia</span>
+      </p>
+      <h1 id="hero-h">HAPPZ Live, <span class="grad-text">in your pocket</span>.</h1>
+      <ul class="can-do">
+        <li><svg aria-hidden="true"><use href="#i-search"/></svg><span><strong>Ask what&rsquo;s on nearby</strong> in your own words: when, where, who&rsquo;s coming and your budget.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Find an event that fits</strong>, with the reason each one matched.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ticket"/></svg><span><strong>Book on the organiser&rsquo;s page</strong>. HAPPZ takes you there and sells nothing itself.</span></li>
+      </ul>
+      <div class="fcta">
+        <a class="btn primary" href="index.html#try">Try Ask HAPPZ <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn line" href="#today" data-only="before testflight">How to try it today</a>
+        <a class="btn line store-btn" data-only="appstore" data-app-store-link href="#"><svg aria-hidden="true"><use href="#i-phone"/></svg> Download on the App Store</a>
+      </div>
+    </div>
+    <figure class="hero-phone">
+      <div class="phone"><img src="img/app-ask.jpg" width="390" height="844" alt="Ask HAPPZ in the web pilot on a phone: the question &lsquo;Something for the kids this weekend under $50&rsquo; and the sample events that matched, each with why it matched."></div>
+      <figcaption><span class="tag">Web pilot on a phone</span> Sample events, invented for testing</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 2. Actions available today -->
+<section class="block" id="today" aria-labelledby="today-h"><div class="wrap">
+  <span class="kicker">Try it today</span>
+  <h2 id="today-h">Three ways in, <span class="grad-text">depending on who you are</span>.</h2>
+  <div class="ways">
+    <article class="way">
+      <span class="badge demo">Everyone</span>
+      <h3>Try Ask HAPPZ</h3>
+      <p>Ask a question on this website and see how HAPPZ AI answers. Sample events, nothing to sign up for.</p>
+      <a class="btn primary" href="index.html#try">Try Ask HAPPZ <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <p class="dest">Opens the interactive demo on happz.live</p>
+    </article>
+    <article class="way">
+      <span class="badge pilot">Invited testers</span>
+      <h3>Open the web pilot</h3>
+      <p>The private pilot runs in your phone&rsquo;s browser today. Enter the invite code from your invitation, then sign in or create your account.</p>
+      <a class="btn line" href="https://happz-pilot.e7qadvzzmqq30.ap-southeast-2.cs.amazonlightsail.com/" rel="noopener">Open the web pilot <svg aria-hidden="true"><use href="#i-out"/></svg></a>
+      <p class="dest"><svg aria-hidden="true"><use href="#i-lock"/></svg> Opens the invite-only pilot on HAPPZ&rsquo;s server in Sydney. Without a code it shows only the invite page.</p>
+    </article>
+    <article class="way">
+      <span class="badge plan">Need an invite?</span>
+      <h3>Enquire about the pilot</h3>
+      <p>We&rsquo;re inviting a small group of Inner West venues, community groups and residents. Tell us who you are and we&rsquo;ll be in touch.</p>
+      <a class="btn line" href="mailto:admin@happz.live?subject=HAPPZ%20Live%20pilot%20enquiry">Enquire about the pilot <svg aria-hidden="true"><use href="#i-mail"/></svg></a>
+      <p class="dest">Opens an email to admin@happz.live</p>
+    </article>
+  </div>
+
+  <!-- The iPhone app: one panel per availability state -->
+  <div class="iphone" aria-labelledby="iphone-h">
+    <div data-only="before">
+      <span class="badge plan">iPhone app &middot; in preparation</span>
+      <h3 id="iphone-h">The iPhone app is on its way</h3>
+      <p>We&rsquo;re preparing HAPPZ Live for iPhone, starting with a private test for invited testers through Apple&rsquo;s TestFlight. Until then, invited testers use the web pilot in their phone&rsquo;s browser, Ask HAPPZ included.</p>
+      <p class="fine">We&rsquo;ll post here when testing opens. No dates yet.</p>
+    </div>
+    <div data-only="testflight">
+      <span class="badge pilot">iPhone app &middot; private test</span>
+      <h3>Invited testers: install with TestFlight</h3>
+      <ol class="steps-tf">
+        <li><strong>Get TestFlight</strong>, Apple&rsquo;s free app for testing apps before release, from the App Store. <a href="https://apps.apple.com/au/app/testflight/id899247664" rel="noopener">TestFlight on the App Store <svg aria-hidden="true"><use href="#i-out"/></svg></a></li>
+        <li><strong>Open your invitation</strong> on your iPhone. It comes from HAPPZ by email and includes your invite code.</li>
+        <li><strong>Install HAPPZ Live</strong> from TestFlight, open it, and enter your invite code.</li>
+      </ol>
+      <p class="fine">Only invited testers can install the test version. No invitation? <a href="mailto:admin@happz.live?subject=HAPPZ%20Live%20pilot%20enquiry">Enquire about the pilot</a>. The web pilot and the demo stay open as before.</p>
+    </div>
+    <div data-only="appstore">
+      <span class="badge demo">iPhone app &middot; available</span>
+      <h3>Get HAPPZ Live on your iPhone</h3>
+      <p>Free on the App Store in Australia.</p>
+      <a class="btn primary store-btn" data-app-store-link href="#"><svg aria-hidden="true"><use href="#i-phone"/></svg> Download on the App Store</a>
+    </div>
+  </div>
+</div></section>
+
+<!-- 3. Three app screens -->
+<section class="block" id="screens" aria-labelledby="screens-h" style="padding-top:0"><div class="wrap">
+  <span class="kicker">From question to booking</span>
+  <h2 id="screens-h">Discover, ask, <span class="grad-text">then go</span>.</h2>
+  <p class="intro">Screens from the HAPPZ Live web pilot on a phone, showing sample events invented for testing.<span class="swipe-hint"> Swipe to see all three.</span></p>
+  <ol class="screens3" tabindex="0" aria-label="Three app screens: Discover, Ask HAPPZ, Event details">
+    <li>
+      <div class="phone"><img src="img/app-discover.jpg" width="390" height="844" loading="lazy" alt="Discover in the web pilot: what&rsquo;s on in the chosen Inner West area, with sample listings."></div>
+      <span class="n">1 &middot; Discover</span>
+      <p>See what&rsquo;s on around you today, tonight and this weekend.</p>
+    </li>
+    <li>
+      <div class="phone"><img src="img/app-ask.jpg" width="390" height="844" loading="lazy" alt="Ask HAPPZ in the web pilot: a plain-English question and the matching sample events with reasons."></div>
+      <span class="n">2 &middot; Ask HAPPZ</span>
+      <p>Say what you want in your own words and see why each event fits.</p>
+    </li>
+    <li>
+      <div class="phone"><img src="img/app-event.jpg" width="390" height="844" loading="lazy" alt="A sample event&rsquo;s details in the web pilot: date, place, price, who it suits, and the way to book."></div>
+      <span class="n">3 &middot; Event details</span>
+      <p>Everything you need to decide, and the organiser&rsquo;s booking page one tap away.</p>
+    </li>
+  </ol>
+  <p class="fine">Product shown: the HAPPZ Live web pilot (invite-only) in a phone browser. All listings are invented sample events.</p>
+</div></section>
+
+<!-- 4. HAPPZ AI -->
+<section class="block" id="engine" aria-labelledby="engine-h" style="padding-top:0"><div class="wrap">
+  <span class="kicker">Powered by HAPPZ AI</span>
+  <h2 id="engine-h">It reads the question, <span class="grad-text">then shows its working</span>.</h2>
+  <ol class="steps3">
+    <li><span class="n">01 &middot; Interpret</span><h3>Your question, understood</h3><p>When, where, how much and who&rsquo;s coming, from the way you&rsquo;d say it.</p></li>
+    <li><span class="n">02 &middot; Search</span><h3>Only eligible listings</h3><p>Published, public events from organisers HAPPZ has approved, that haven&rsquo;t finished or been cancelled.</p></li>
+    <li><span class="n">03 &middot; Explain</span><h3>Why each one matched</h3><p>Every result gives its reasons, and HAPPZ says when a detail can&rsquo;t be checked instead of guessing.</p></li>
+  </ol>
+  <div class="status">
+    <div><span class="badge demo">Demo</span><h3>On this website</h3><ul><li>Ask over sample events</li><li>Follow-ups like &ldquo;Saturday only&rdquo;</li></ul></div>
+    <div><span class="badge pilot">Web pilot</span><h3>Invited testers</h3><ul><li>Ask HAPPZ over approved, published listings</li><li>Save events, book on the organiser&rsquo;s page</li></ul></div>
+    <div><span class="badge plan">iPhone app</span><h3 data-only="before">In preparation</h3><h3 data-only="testflight">Private test</h3><h3 data-only="appstore">Available</h3><ul><li>Discover, search and event details</li><li>Ask HAPPZ stays in the web pilot for now</li></ul></div>
+  </div>
+  <a class="more-link" href="ai.html">The full HAPPZ AI story <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+</div></section>
+
+<!-- 5. Support and privacy -->
+<section class="block" id="support" aria-labelledby="support-h" style="padding-top:0"><div class="wrap">
+  <span class="kicker">Support and privacy</span>
+  <h2 id="support-h">Help, privacy <span class="grad-text">and where things stand</span>.</h2>
+  <div class="help3">
+    <article>
+      <svg aria-hidden="true"><use href="#i-help"/></svg>
+      <h3>App support</h3>
+      <p>Questions, a problem with your invite code, or something wrong in a listing: email us and a person answers, usually within one business day.</p>
+      <a href="mailto:admin@happz.live?subject=HAPPZ%20Live%20app%20support">admin@happz.live</a>
+    </article>
+    <article>
+      <svg aria-hidden="true"><use href="#i-shield"/></svg>
+      <h3>Privacy</h3>
+      <p><a href="privacy.html">This website&rsquo;s privacy notice</a> covers happz.live. The app&rsquo;s Terms of Use and Privacy Policy are <strong>drafts, not yet in effect</strong>: invited testers can read them in the web pilot. The final versions will be published here before the app opens more widely.</p>
+    </article>
+    <article>
+      <svg aria-hidden="true"><use href="#i-flag"/></svg>
+      <h3>Pilot status</h3>
+      <p>Private and invite-only, in Sydney&rsquo;s Inner West. <span data-only="before">The iPhone app is in preparation.</span><span data-only="testflight">The iPhone app is in a private TestFlight test.</span><span data-only="appstore">The iPhone app is on the App Store in Australia.</span></p>
+      <a href="index.html#pilot">What the pilot will prove</a>
+    </article>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="cols">
+    <div><img src="img/logo.svg" alt="HAPPZ" width="104" height="41"><p>The AI engine for local events. Built and run by HAPPZ, in Australia.</p></div>
+    <div><h2>Product</h2><ul><li><a href="ai.html">HAPPZ AI</a></li><li><a href="index.html#try">Try Ask HAPPZ</a></li><li><a href="app.html">The app</a></li><li><a href="platform.html">Platform</a></li></ul></div>
+    <div><h2>Company</h2><ul><li><a href="about.html">About</a></li><li><a href="organisers.html">For organisers</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div><h2>Legal</h2><ul><li><a href="privacy.html">Privacy</a></li><li><a href="app.html#support">App support</a></li><li><a href="mailto:admin@happz.live">admin@happz.live</a></li></ul></div>
+  </div>
+  <div class="base"><span>&copy; 2026 HAPPZ PTY LTD &middot; ABN 23 688 324 521</span><span>HAPPZ Live is in development. The demo and the screens shown use sample events.</span></div>
+</div></footer>
+<script src="js/app-state.js"></script>
+</body>
+</html>
