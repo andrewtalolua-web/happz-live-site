@@ -758,3 +758,6 @@ footer.site { margin-top: 0; border-top: 1px solid var(--line); background: var(
 .rc-art.k-comedy { background: linear-gradient(135deg, #2a0f52, #ffb300); }
 .rc-art.k-fitness, .rc-art.k-sport { background: linear-gradient(135deg, #0d4f4a, #00dad9); }
 .rc-art.k-trivia { background: linear-gradient(135deg, #2b1257, #7c4dff); }
+
+/* Header Enquire button: no flex gap before the "about the pilot" part (it carries its own space). */
+header.site .button.small { gap: 0; }
