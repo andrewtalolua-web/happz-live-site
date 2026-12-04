@@ -150,8 +150,8 @@ footer .base { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--
 body.flag { background: var(--bg); }
 .fhero .wrap { grid-template-columns: 1fr 1.05fr; align-items: start; }
 .fhero h1 { text-transform: none; font-size: clamp(52px, 6.6vw, 92px); }
-.built { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--panel); font-size: 14px; font-weight: 600; color: var(--ink); }
-.built::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+.builtby { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--panel); font-size: 14px; font-weight: 600; color: var(--ink); }
+.builtby::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
 .fhero .demo-panel { margin: 0; background: rgba(20,11,43,.92); border: 1px solid var(--line-2); box-shadow: 0 40px 100px -40px rgba(123,92,255,.55); }
 .fhero .demo-panel .cards-grid { grid-template-columns: 1fr; }
 .fhero .demo-panel .results { max-height: 640px; overflow: auto; }
@@ -219,3 +219,21 @@ body.flag .card, body.flag .supply > div, body.flag .stand > div, body.flag .own
 body.flag .eyebrow, body.flag .kicker, body.flag .who, body.flag .who-top, body.flag .label { font-family: var(--mono); letter-spacing: .12em; text-transform: uppercase; font-size: 12px; color: var(--ink-3); background: none; border: 0; padding: 0; }
 body.flag .grad-text, body.flag h1 em { font-style: normal; }
 body.flag section.cta, body.flag .cta:not(.fcta) { background: radial-gradient(80% 120% at 50% 0%, rgba(123,92,255,.35), transparent 60%), radial-gradient(60% 100% at 100% 100%, rgba(254,8,180,.28), transparent 60%), #0b0818; border: 1px solid var(--line-2); }
+
+/* HAPPZ AI page: cream bands become dark like the rest of the site */
+body.flag .band-s.cream { background: linear-gradient(180deg, rgba(123,92,255,.06), transparent 70%); color: var(--ink); --cream: rgba(255,255,255,.05); --cream-ink: #f6f4ff; --cream-ink-2: #b9b3d6; border-top: 1px solid var(--line); }
+body.flag .cream a:not(.button) { color: var(--gold); }
+body.flag .cream .aud .who { color: var(--ink-3); }
+body.flag .cream .button.ghost { color: var(--ink); border-color: var(--line-2); }
+body.flag .flow-card { background: rgba(255,255,255,.035); color: var(--ink); border: 1px solid var(--line); box-shadow: none; }
+body.flag .flow-card .say { color: var(--ink); }
+body.flag .fc-label { color: var(--ink-3) !important; }
+body.flag .flow-card .res div, body.flag .scenario .res div { border-color: var(--line-2); }
+body.flag .flow-card .res small, body.flag .scenario .res small, body.flag .flow-card .fc-why { color: var(--gold) !important; }
+body.flag .fake-btn { background: var(--gold); color: #1a0d00; }
+body.flag .flow-card .fc-note { color: var(--ink-2) !important; }
+body.flag .prove li::before { background: var(--gold); color: #1a0d00; }
+body.flag .cream .pill.pilot { background: rgba(255,149,3,.16); color: var(--gold); }
+body.flag .cream .pill.plan { background: rgba(123,92,255,.2); color: #c9bcff; }
+body.flag .cream .pill.demo { background: rgba(0,218,217,.15); color: var(--cyan); }
+body.flag .ai-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
