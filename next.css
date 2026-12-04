@@ -247,3 +247,66 @@ body.flag .ai-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); 
   .top nav a { white-space: nowrap; padding: 0 12px; font-size: 14px; }
 }
 @media (max-width: 900px) { body.flag .ai-hero-grid { grid-template-columns: 1fr; } }
+
+/* ===== Futuristic layer (all pages) ===== */
+@property --spin { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+body.flag { position: relative; }
+body.flag::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(900px 600px at 85% -10%, rgba(123,92,255,.22), transparent 60%),
+    radial-gradient(700px 500px at -10% 40%, rgba(254,8,180,.10), transparent 60%),
+    radial-gradient(800px 600px at 60% 110%, rgba(0,218,217,.08), transparent 60%),
+    linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px) 0 0 / 64px 64px,
+    linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px) 0 0 / 64px 64px,
+    var(--bg); }
+body.flag main section, body.flag main .band-s, body.flag main .block { background-color: transparent; }
+/* light line between sections */
+body.flag main > section + section, body.flag main > .band-s + .band-s, body.flag main > section.block + section.block { border-top: 0; position: relative; }
+body.flag main > section + section::before { content: ""; position: absolute; left: 50%; top: 0; width: min(900px, 80%); height: 1px; transform: translateX(-50%); background: linear-gradient(90deg, transparent, rgba(123,92,255,.55), rgba(254,8,180,.45), rgba(0,218,217,.4), transparent); }
+
+/* glass panels with glowing gradient edges */
+body.flag .card, body.flag .steps3 li, body.flag .flow5 li, body.flag .status > div, body.flag .prove3 li, body.flag .supply > div, body.flag .stand > div, body.flag .engine li, body.flag .owns li, body.flag .journey li, body.flag .insight, body.flag .flow-card, body.flag .principles div, body.flag .layer {
+  position: relative; background: linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.015)) !important; border: 1px solid rgba(255,255,255,.08) !important;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 30px 60px -40px rgba(0,0,0,.8); }
+body.flag .card::after, body.flag .steps3 li::after, body.flag .flow5 li::after, body.flag .status > div::after, body.flag .prove3 li::after, body.flag .supply > div::after, body.flag .stand > div::after, body.flag .engine li::after, body.flag .insight::after, body.flag .flow-card::after {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(140deg, rgba(255,149,3,.55), rgba(254,8,180,.25) 30%, transparent 55%, rgba(0,218,217,.35));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: .55; transition: opacity .3s ease; }
+@media (prefers-reduced-motion: no-preference) {
+  body.flag .card, body.flag .steps3 li, body.flag .flow5 li, body.flag .status > div, body.flag .prove3 li, body.flag .supply > div, body.flag .stand > div, body.flag .engine li { transition: transform .3s ease, box-shadow .3s ease; }
+  body.flag .card:hover, body.flag .steps3 li:hover, body.flag .flow5 li:hover, body.flag .status > div:hover, body.flag .prove3 li:hover, body.flag .supply > div:hover, body.flag .stand > div:hover, body.flag .engine li:hover { transform: translateY(-4px); box-shadow: inset 0 1px 0 rgba(255,255,255,.09), 0 30px 70px -30px rgba(123,92,255,.55); }
+  body.flag .card:hover::after, body.flag .steps3 li:hover::after, body.flag .flow5 li:hover::after, body.flag .status > div:hover::after, body.flag .prove3 li:hover::after, body.flag .supply > div:hover::after, body.flag .stand > div:hover::after, body.flag .engine li:hover::after { opacity: 1; }
+}
+
+/* glowing headings and labels */
+body.flag h1 { text-shadow: 0 0 60px rgba(123,92,255,.35); }
+body.flag .kicker::before { box-shadow: 0 0 12px rgba(254,8,180,.8); }
+body.flag .grad-text { filter: drop-shadow(0 0 24px rgba(255,149,3,.25)); }
+
+/* buttons: glow + sheen */
+body.flag .btn.primary, body.flag .button:not(.ghost):not(.outline):not(.small) { position: relative; overflow: hidden; box-shadow: 0 0 0 1px rgba(255,180,80,.5), 0 10px 40px -8px rgba(255,149,3,.8), 0 0 60px -10px rgba(254,8,180,.5); }
+@media (prefers-reduced-motion: no-preference) {
+  body.flag .btn.primary::after, body.flag .button:not(.ghost):not(.outline)::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.45) 50%, transparent 70%); transform: translateX(-120%); transition: transform .7s ease; pointer-events: none; }
+  body.flag .btn.primary:hover::after, body.flag .button:not(.ghost):not(.outline):hover::after { transform: translateX(120%); }
+}
+
+/* demo panel: moving lit edge */
+body.flag .demo-panel { position: relative; isolation: isolate; }
+body.flag .demo-panel::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; z-index: -1; pointer-events: none;
+  background: conic-gradient(from var(--spin), transparent 0 70%, rgba(255,149,3,.9) 80%, rgba(254,8,180,.9) 88%, rgba(0,218,217,.9) 95%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+body.flag .demo-panel { box-shadow: 0 0 0 1px rgba(255,255,255,.06), 0 40px 120px -40px rgba(123,92,255,.7), 0 0 80px -30px rgba(254,8,180,.45); }
+@media (prefers-reduced-motion: no-preference) { body.flag .demo-panel::before { animation: spin 6s linear infinite; } }
+@keyframes spin { to { --spin: 360deg; } }
+
+/* header: thin light line */
+body.flag .top { border-bottom: 0; }
+body.flag .top::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(123,92,255,.6), rgba(254,8,180,.5), rgba(255,149,3,.5), transparent); }
+
+/* reveal on scroll for every page (script adds .reveal) */
+@media (prefers-reduced-motion: no-preference) {
+  .js .auto-reveal { opacity: 0; transform: translateY(22px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+  .js .auto-reveal.in { opacity: 1; transform: none; }
+}
+body.flag .button, body.flag .btn { position: relative; overflow: hidden; isolation: isolate; }
+body.flag .wrap { max-width: 1160px; }

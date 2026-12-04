@@ -51,5 +51,14 @@
   </div>
   <div class="base"><span>&copy; 2026 HAPPZ PTY LTD &middot; ABN 23 688 324 521</span><span>HAPPZ Live is in development. The demo uses sample events.</span></div>
 </div></footer>
+<script>
+(() => { // scroll reveal for the futuristic layer; does nothing with reduced motion
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  document.documentElement.classList.add("js");
+  const items = document.querySelectorAll("main h2, main .card, main .steps3 li, main .flow5 li, main .status > div, main .prove3 li, main .supply > div, main .stand > div, main .engine li, main .owns li, main .journey li, main .flow > li, main .insight");
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .1 });
+  items.forEach((el) => { if (el.getBoundingClientRect().top > innerHeight) { el.classList.add("auto-reveal"); io.observe(el); } });
+})();
+</script>
 </body>
 </html>
