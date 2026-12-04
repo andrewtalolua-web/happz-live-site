@@ -179,12 +179,14 @@ function openEvent(e, x, from) {
 function button(text, cls, onClick) { const b = el("button", cls, text); b.type = "button"; b.addEventListener("click", onClick); return b; }
 
 function render(x, opts = {}) {
-  const und = $("understood"), grid = $("result-cards");
+  const und = $("understood"), grid = $("result-cards"), more = $("results-more");
   const hits = E.filter((e) => matches(e, x));
   $("results-h").textContent = opts.outside ? "That’s outside this demo" : heading(x);
   $("results-when").textContent = opts.outside ? "" : whenLine(x);
   und.replaceChildren();
   grid.replaceChildren();
+  more.replaceChildren();
+  $("refine").hidden = !(opts.outside || active(x).length);
 
   if (opts.outside) {
     const p = el("p", "und-msg");
@@ -206,9 +208,9 @@ function render(x, opts = {}) {
   }
   if (hits.length) {
     const list = l.length ? hits : [...hits].sort((a, b) => !!b.img - !!a.img);
-    const shown = l.length || opts.all ? list : list.slice(0, 6);
+    const shown = l.length || opts.all ? list : list.slice(0, 3);
     shown.forEach((e) => grid.append(card(e, x)));
-    if (shown.length < list.length) und.append(button(`Show all ${list.length} sample events`, "und-try", () => { render(x, { all: true }); grid.children[6]?.querySelector(".ec-open")?.focus(); }));
+    if (shown.length < list.length) more.append(button(`See all ${list.length} sample events`, "see-all", () => { render(x, { all: true }); grid.children[3]?.querySelector(".ec-open")?.focus(); }));
     if (l.length) {
       const next = [];
       if (!x.dateFrom || x.dateFrom !== x.dateTo) next.push(x.dateFrom ? "Saturday only" : "this weekend");
@@ -240,7 +242,7 @@ function show() {
   r.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
   r.focus({ preventScroll: true });
 }
-function ask(text, quick = null) {
+function ask(text, quick = null, refine = false) {
   const q = text.trim() || $("ask-q").placeholder;
   const n = interpretRules(q, NOW, SUBURBS);
   activeQuick = quick;
@@ -251,9 +253,9 @@ function ask(text, quick = null) {
     if (!hit && words.length) { run(blank(), { outside: q }); show(); return; }
     if (!words.length) { run(f && FOLLOW.test(q) ? f : blank()); show(); return; }
   }
-  const follow = f && hasFilters(f) && !quick && (FOLLOW.test(q) || q.split(/\s+/).length <= 3);
+  const follow = f && hasFilters(f) && !quick && (refine || FOLLOW.test(q) || q.split(/\s+/).length <= 3);
   run(follow ? merge(f, n) : merge(blank(), n));
-  show();
+  if (!refine) show();
 }
 
 // ── Quick searches: one tap runs the search; the active one is marked. ──────────────────────────────────────────────
@@ -267,6 +269,15 @@ document.querySelectorAll(".quick-btn").forEach((b) => b.addEventListener("click
   ask(b.dataset.q, b);
 }));
 $("askbar").addEventListener("submit", (e) => { e.preventDefault(); ask($("ask-q").value); });
+// Refine your search, beside the results: always a follow-up, so earlier filters stay.
+$("refine").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const box = $("refine-q");
+  if (!box.value.trim()) { box.focus(); return; }
+  ask(box.value, null, true);
+  box.value = "";
+  $("results-h").scrollIntoView({ block: "nearest" });
+});
 $("ask-q").addEventListener("input", () => { if (activeQuick) { activeQuick = null; syncQuick(); } });
 $("demo-week").textContent = `Sample events and photos, not real listings. The demo reads your question with HAPPZ’s own rules, as if today were ${dateLong(FRI)}. Nothing you type leaves this page.`;
 // On phones the full example doesn't fit in the box; a shorter one says the same thing.
@@ -275,3 +286,23 @@ const fitExample = () => { qBox.placeholder = narrow.matches ? "Free for kids ne
 narrow.addEventListener("change", fitExample);
 fitExample();
 run(blank());
+
+// ── The HAPPZ AI section's example: the demo's own question, filters and card, built from the same code. ───────────
+(function example() {
+  const box = $("ai-example");
+  if (!box) return;
+  const Q = "What’s free for the kids near Newtown this weekend?";
+  const x1 = merge(blank(), interpretRules(Q, NOW, SUBURBS));
+  const x2 = merge(x1, interpretRules("Saturday only", NOW, SUBURBS));
+  const q = (text) => { const d = el("div", "ex-q"); d.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>'; d.append(el("span", null, text)); return d; };
+  const chips = (x, prev) => { const d = el("div", "ex-chips"); const before = prev ? active(prev).map((c) => c[1]) : null; for (const [, label] of active(x)) d.append(el("span", before && !before.includes(label) ? "changed" : null, label)); return d; };
+  const hits1 = E.filter((e) => matches(e, x1)), hits2 = E.filter((e) => matches(e, x2));
+  box.append(
+    el("p", "ex-step", "1 · You ask"), q(Q),
+    el("p", "ex-step", "2 · HAPPZ understood"), chips(x1),
+    el("p", "ex-step", `3 · ${hits1.length} sample events match, each with its reason`), card(hits1[0], x1),
+    el("p", "ex-step", "4 · You refine"), q("Saturday only"), chips(x2, x1),
+    el("p", "ex-count", `Price, audience and suburb stay; only the day changes. ${hits2.length} events now match.`),
+    el("figcaption", "ex-cap", "Built from the demo above: sample events, read by HAPPZ’s own rules."),
+  );
+})();

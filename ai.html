@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HAPPZ AI | HAPPZ Live</title>
+<meta name="description" content="HAPPZ AI is HAPPZ&rsquo;s own engine for finding local events and helping organisers publish useful listings. See how Ask HAPPZ reads a question, explains each match and where its listings come from.">
+<meta property="og:title" content="HAPPZ AI | HAPPZ Live">
+<meta property="og:description" content="HAPPZ&rsquo;s own engine for finding local events: ask in plain English, see why each event fits.">
+<meta property="og:site_name" content="HAPPZ Live">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="pages.css">
+<meta name="theme-color" content="#190c36">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 3v4M17 5h4M5 17v4M3 19h4"/></symbol>
+  <symbol id="i-live" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49M7.76 16.24a6 6 0 0 1 0-8.49M19.07 4.93a10 10 0 0 1 0 14.14M4.93 19.07a10 10 0 0 1 0-14.14"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 3 3 6v15l6-3 6 3 6-3V3l-6 3-6-3z"/><path d="M9 3v15M15 6v15"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-council" viewBox="0 0 24 24"><path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2l9 5H3z"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C9 3 12 8 12 8s3-5 4.5-5a2.5 2.5 0 0 1 0 5"/></symbol>
+  <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 16 4-4 3 3 5-6"/></symbol>
+  <symbol id="i-cards" viewBox="0 0 24 24"><rect x="2" y="6" width="13" height="16" rx="2"/><path d="M7 2h13a2 2 0 0 1 2 2v14"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></symbol>
+  <symbol id="i-city" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/><path d="M9 9v.01M9 12v.01M9 15v.01M9 18v.01"/></symbol>
+  <symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M4 4h6v2.5a2 2 0 1 0 4 0V4h6v6h-2.5a2 2 0 1 0 0 4H20v6H4z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-wand" viewBox="0 0 24 24"><path d="M15 4V2M15 16v-2M8 9h2M20 9h2M17.8 11.8 19 13M17.8 6.2 19 5M3 21l9-9M12.2 6.2 11 5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+  <symbol id="i-feed" viewBox="0 0 24 24"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html"><img src="img/logo.svg" alt="HAPPZ home" width="112" height="44"></a>
+  <nav class="main" aria-label="Main"><ul>
+    <li><a href="index.html#results">Explore</a></li>
+    <li><a href="ai.html" aria-current="page">HAPPZ AI</a></li>
+    <li><a href="organisers.html">For organisers</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul></nav>
+  <a class="button small outline" href="contact.html">Enquire<span class="hide-sm">&nbsp;about the pilot</span></a>
+</div></header>
+<main id="main">
+
+<section class="page-head ai-head"><div class="wrap">
+  <span class="kicker">HAPPZ AI</span>
+  <h1>Meet HAPPZ AI.</h1>
+  <p class="lead">HAPPZ AI is HAPPZ&rsquo;s own engine for finding local events and for helping organisers publish listings people can actually find. You use it through Ask HAPPZ: say what you&rsquo;re after in plain English, and it shows what&rsquo;s on and why each event fits.</p>
+  <div class="actions"><a class="button" href="index.html#ask">Try Ask HAPPZ <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="button ghost" href="#how">How a search works</a></div>
+  <ul class="stage-key" aria-label="How to read this page">
+    <li><span class="pill demo">Demo</span>Anyone can try it on this website, with sample events.</li>
+    <li><span class="pill pilot">Pilot</span>Switched on for invited Inner West residents and organisers.</li>
+    <li><span class="pill plan">Planned</span>Built or designed, not switched on yet.</li>
+  </ul>
+</div></section>
+
+<section class="pband" id="how" aria-labelledby="how-h"><div class="wrap">
+  <div class="sec-head"><span class="pill pilot">Pilot</span><h2 id="how-h">How a search works</h2>
+  <p>Take one question a parent might ask on a Friday.</p></div>
+  <ol class="walk">
+    <li>
+      <h3>You ask</h3>
+      <p class="q">&ldquo;What&rsquo;s free for the kids near Newtown this weekend?&rdquo;</p>
+    </li>
+    <li>
+      <h3>HAPPZ picks out four details</h3>
+      <dl class="details">
+        <div><dt>Price</dt><dd>Free</dd></div>
+        <div><dt>Who&rsquo;s going</dt><dd>Kids, so family-friendly</dd></div>
+        <div><dt>Where</dt><dd>Newtown</dd></div>
+        <div><dt>When</dt><dd>This weekend</dd></div>
+      </dl>
+      <p>It can also read a time of day, a budget (&ldquo;under $50 for all of us&rdquo;), group size, the kind of event and access needs such as step-free entry or a hearing loop.</p>
+    </li>
+    <li>
+      <h3>Every result says why it fits</h3>
+      <div class="mini-card"><strong>Family Fun in the Park</strong><span>Saturday &middot; 10 am &middot; Newtown &middot; Free</span><em>Matched: Free &middot; Family-friendly &middot; Saturday morning &middot; In Newtown</em></div>
+      <p>Events that don&rsquo;t meet all four details aren&rsquo;t shown as matches, so a $10 workshop doesn&rsquo;t slip into a search for free things.</p>
+    </li>
+    <li>
+      <h3>You refine, without starting again <span class="pill demo">Demo</span> <span class="pill plan">Pilot next</span></h3>
+      <p class="q">&ldquo;Saturday only&rdquo;</p>
+      <p>The day changes to Saturday. Free, family-friendly and Newtown stay. In the demo, three sample events become two.</p>
+    </li>
+  </ol>
+  <div class="unknown">
+    <h3>When HAPPZ doesn&rsquo;t know, it says so</h3>
+    <p>HAPPZ only describes a venue as step-free, or as having a hearing loop, when the organiser has said so, and it labels that &ldquo;as stated by the organiser&rdquo;. It doesn&rsquo;t guess. If you set a budget and a listing&rsquo;s price can&rsquo;t confirm it fits, HAPPZ tells you to check the price instead of calling it a match.</p>
+  </div>
+  <p class="cta-line"><a class="button" href="index.html#ask">Try this search yourself <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+</div></section>
+
+<section class="pband alt" id="listings" aria-labelledby="list-h"><div class="wrap narrow-split">
+  <div>
+    <h2 id="list-h">Where the listings come from</h2>
+    <p class="lead">Search is only as good as what it searches. HAPPZ is built so the people who run events keep their own listings current.</p>
+  </div>
+  <div class="sources">
+    <div><span class="pill demo">Demo</span><h3>Sample events</h3><p>The events on this website are invented, so you can try Ask HAPPZ safely. They aren&rsquo;t real and can&rsquo;t be booked.</p></div>
+    <div><span class="pill pilot">Pilot</span><h3>Approved local organisers</h3><p>Venues, councils and community groups apply, and HAPPZ checks they&rsquo;re entitled to list before anything goes public. HAPPZ reviews new organisers&rsquo; listings before they appear. Only the organiser&rsquo;s own team can change a listing, and people who saved an event are told if it changes or is cancelled.</p></div>
+    <div><span class="pill plan">Planned</span><h3>Feeds organisers authorise</h3><p>An organiser will be able to connect the calendar on their own website, or a ticketing account they already use, so new dates, changes and cancellations reach HAPPZ without retyping. Only feeds the organiser permits, and only providers that have approved HAPPZ; none is switched on yet.</p></div>
+  </div>
+</div>
+<div class="wrap"><div class="answer"><h3>Will there be enough fresh events?</h3><p>That&rsquo;s what starting in one area is for. In the Inner West pilot HAPPZ works directly with local venues, councils and groups so a large share of what&rsquo;s on nearby is listed by the people who run it. Authorised feeds then keep those listings current at scale. Coverage is one of the first things the pilot measures.</p></div></div>
+</section>
+
+<section class="pband" id="organisers" aria-labelledby="org-h"><div class="wrap">
+  <div class="sec-head"><h2 id="org-h">What it does for organisers</h2>
+  <p>Less retyping, clearer listings, and a better idea of what people nearby are looking for.</p></div>
+  <div class="story">
+    <div class="story-step"><span class="pill pilot">Pilot</span><h3>From text you already have to a listing</h3>
+      <p>A caf&eacute; in Marrickville pastes the line it already posts on Instagram: <q>Trivia every Wednesday, 7pm, free, teams of up to six.</q> HAPPZ drafts the listing: title, date, time, price and category. The caf&eacute; checks it, adds its booking link and submits it. HAPPZ reviews it, then it&rsquo;s live, and anyone who wants to book goes to the caf&eacute;&rsquo;s own page.</p></div>
+    <div class="story-step"><span class="pill pilot">Pilot</span><h3>See how listings perform</h3>
+      <p>Organisers see how often a listing is opened and how often people tap through to their booking page, in plain numbers, without seeing who those people are.</p></div>
+    <div class="story-step"><span class="pill plan">Planned</span><h3>Learn what locals are asking for</h3>
+      <p>HAPPZ already counts searches by suburb, kind of event and time of day: no words, no names. Over time those counts can show gaps. If people in Marrickville keep asking for free family activities on Sunday mornings and nothing matches, a local venue or council could see that as an opportunity to run something.</p></div>
+  </div>
+</div></section>
+
+<section class="pband alt" id="why" aria-labelledby="why-h"><div class="wrap">
+  <div class="sec-head"><h2 id="why-h">Why it&rsquo;s built as one system</h2>
+  <p>Most event sites keep listing, searching and planning apart. HAPPZ connects them, so each part makes the others better.</p></div>
+  <ol class="loop">
+    <li><strong>Better listings</strong><span>Organisers publish clear details such as price, age, access and booking link, helped by HAPPZ&rsquo;s drafts.</span></li>
+    <li><strong>Better answers</strong><span>Clear details let Ask HAPPZ match questions precisely, and explain every match.</span></li>
+    <li><strong>Clearer demand</strong><span>Anonymous search counts show what locals want and can&rsquo;t find. <span class="pill plan">Planned</span></span></li>
+    <li><strong>Better programming</strong><span>Organisers run what people are asking for, which gives residents more to find.</span></li>
+  </ol>
+  <p class="note">HAPPZ AI runs on HAPPZ&rsquo;s own servers and works from HAPPZ&rsquo;s own explainable rules. It doesn&rsquo;t send questions, listings or event data to an outside AI company, and a person always approves anything that publishes, spends, refunds, contacts people or exports data. Personal picks that learn from what you save are built and stay off until you choose to switch them on; they aren&rsquo;t switched on in the pilot yet.</p>
+</div></section>
+
+<section class="pband" id="pilot" aria-labelledby="proof-h"><div class="wrap narrow-split">
+  <div><h2 id="proof-h">What the pilot will prove</h2>
+  <p class="lead">The pilot is small on purpose. It&rsquo;s designed to show, with evidence, whether HAPPZ makes finding local events easier. We&rsquo;ll publish results once they&rsquo;re verified; there are no figures yet.</p></div>
+  <ul class="measures">
+    <li><strong>Fresh coverage</strong><span>How much of what&rsquo;s on in the pilot area is listed, and how current those listings stay.</span></li>
+    <li><strong>Searches that lead somewhere</strong><span>How often an Ask HAPPZ search leads to someone opening an event.</span></li>
+    <li><strong>Repeat use</strong><span>Whether residents come back to ask again.</span></li>
+    <li><strong>Organiser participation</strong><span>How many approved organisers list regularly, and keep listing.</span></li>
+  </ul>
+</div></section>
+
+<section class="pband alt" id="faq" aria-labelledby="faq-h"><div class="wrap faq-wrap">
+  <h2 id="faq-h">Questions</h2>
+  <details><summary>Are these real events?</summary><p>Not on this website. The demo uses invented sample events and photos. In the pilot, Ask HAPPZ searches real listings from approved local organisers.</p></details>
+  <details><summary>Where does HAPPZ get its information?</summary><p>From the organisers themselves. Venues, councils and community groups apply, are checked by HAPPZ and publish their own listings. Feeds an organiser authorises, such as their website calendar, are planned so listings stay current without retyping.</p></details>
+  <details><summary>What if a detail is missing?</summary><p>HAPPZ doesn&rsquo;t fill gaps with guesses. Access details appear only when the organiser has stated them, and if a price can&rsquo;t confirm your budget, HAPPZ asks you to check it rather than calling it a match.</p></details>
+  <details><summary>Do I book through HAPPZ?</summary><p>No. Each listing links to the organiser&rsquo;s own ticketing or booking page, so you book with them directly.</p></details>
+  <details><summary>What happens to my searches?</summary><p>On this website, the demo runs entirely in your browser: what you type isn&rsquo;t sent anywhere, and the site has no cookies or tracking (see our <a href="privacy.html">privacy notice</a>). In the pilot, HAPPZ keeps a short summary of what it understood, such as the suburb, the day and whether you wanted free or family events, to improve HAPPZ AI. It doesn&rsquo;t keep the words you typed, and the summary isn&rsquo;t linked to you unless you switch on personal picks. The HAPPZ Live app will have its own privacy policy before public launch.</p></details>
+  <details><summary>Who can join the pilot?</summary><p>The pilot is invite-only, for a small group of Inner West residents, venues, councils and community groups. <a href="contact.html">Tell us who you are</a> and we&rsquo;ll be in touch.</p></details>
+</div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <div class="foot-grid">
+    <div>
+      <img src="img/logo.svg" alt="HAPPZ" width="112" height="44">
+      <p>Where communities come together. Everything happening around you in one place, powered by HAPPZ AI. Built in Australia.</p>
+    </div>
+    <div><h2>Product</h2><ul><li><a href="ai.html">HAPPZ AI</a></li><li><a href="platform.html#discover">HAPPZ Discover</a></li><li><a href="organisers.html#connect">HAPPZ Connect</a></li><li><a href="organisers.html#business">HAPPZ Business</a></li></ul></div>
+    <div><h2>Company</h2><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact and pilot</a></li><li><a href="platform.html">Platform and roadmap</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
+    <div><h2>Get in touch</h2><ul><li><a href="mailto:admin@happz.live">admin@happz.live</a></li><li><a href="organisers.html">List your events</a></li></ul></div>
+  </div>
+  <div class="foot-base"><span>&copy; 2026 HAPPZ PTY LTD (ABN 23 688 324 521). All rights reserved.</span><span>HAPPZ Live is in development.</span></div>
+</div></footer>
+</body>
+</html>

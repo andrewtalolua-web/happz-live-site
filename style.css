@@ -761,3 +761,6 @@ footer.site { margin-top: 0; border-top: 1px solid var(--line); background: var(
 
 /* Header Enquire button: no flex gap before the "about the pilot" part (it carries its own space). */
 header.site .button.small { gap: 0; }
+/* Four menu items fit on a phone without scrolling sideways. */
+@media (max-width: 430px) { nav.main { margin: 0 -10px; } nav.main a { padding: 0 9px; font-size: 14.5px; } }
+@media (max-width: 360px) { nav.main a { padding: 0 7px; font-size: 14px; } }
