@@ -673,3 +673,7 @@ footer.site { margin-top: 0; border-top: 1px solid var(--line); background: var(
 }
 @media (max-width: 760px) and (max-height: 900px) { .fit .center .lead { display: none; } .fit .center h2 { margin-bottom: 4px; } }
 @media (max-width: 760px) { #discover .feature .phone { width: 155px; } #discover .feature h2 { font-size: 22px; } #discover.fit { padding: 22px 0; } }
+
+/* "Powered by HAPPZ AI" (D-4Dec-HAPPZAI): the line under the hero headline. */
+.powered { display: inline-flex; align-items: center; gap: 8px; margin: 4px 0 18px; font-size: 15px; font-weight: 700; letter-spacing: .02em; color: #fff; }
+.powered .icon { width: 18px; height: 18px; color: var(--cyan); }
