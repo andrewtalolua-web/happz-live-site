@@ -738,3 +738,23 @@ footer.site { margin-top: 0; border-top: 1px solid var(--line); background: var(
 .video-hero:has(.hero-search) + .results-band { padding-top: 28px; }
 .hero-search ~ .scroll-cue, .video-hero:has(.hero-search) .scroll-cue { display: none; }
 @media (max-width: 560px) { .askbar .button { font-size: 16px; padding: 0 14px; } .askbar input { font-size: 15px; } }
+
+/* Ask HAPPZ demo (review, 4 Dec 2026): caption, what HAPPZ understood, reasons and View event on each card. */
+.ask-caption { margin: 12px 0 0; color: rgba(255,255,255,.9); font-size: 15px; font-weight: 500; }
+.understood { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+.understood:empty { display: none; }
+.und-line { margin: 0; font-weight: 600; color: var(--ink); }
+.und-chip, .und-clear { min-height: 44px; padding: 0 16px; border-radius: 999px; font: inherit; font-size: 15px; cursor: pointer; }
+.und-chip { border: 1px solid var(--cyan); background: rgba(0,218,217,.12); color: var(--ink); }
+.und-clear { border: 1px solid var(--line-2); background: transparent; color: var(--ink-2); }
+.und-tip { flex-basis: 100%; margin: 2px 0 0; color: var(--ink-2); font-size: 15px; }
+.rcard .why { margin-top: 8px; font-size: 14px; color: #6b3fb0; font-weight: 600; display: block; }
+.rcard .view { margin-top: 12px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #1a0d2e; background: transparent; color: #1a0d2e; font: inherit; font-weight: 600; cursor: pointer; }
+.rcard .view:hover, .rcard .view:focus-visible { background: #1a0d2e; color: #fff; }
+.rcard .more p { display: block; margin-top: 10px; font-size: 15px; color: #3d3654; }
+.rcard .more .demo-note { font-size: 13px; color: #6b6480; }
+.rc-art { aspect-ratio: 484 / 233; background: linear-gradient(135deg, #3b1a73, #ff8a00); }
+.rc-art.k-music { background: linear-gradient(135deg, #1b0b3a, #c2185b); }
+.rc-art.k-comedy { background: linear-gradient(135deg, #2a0f52, #ffb300); }
+.rc-art.k-fitness, .rc-art.k-sport { background: linear-gradient(135deg, #0d4f4a, #00dad9); }
+.rc-art.k-trivia { background: linear-gradient(135deg, #2b1257, #7c4dff); }

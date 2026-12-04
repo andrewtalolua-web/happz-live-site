@@ -54,6 +54,7 @@
   <nav class="main" aria-label="Main"><ul>
     <li><a href="#results">Explore</a></li>
     <li><a href="index.html#ai">HAPPZ AI</a></li>
+    <li><a href="platform.html">Platform</a></li>
     <li><a href="organisers.html">For organisers</a></li>
     <li><a href="about.html">About</a></li>
   </ul></nav>
@@ -71,11 +72,12 @@
     <h1 id="hero-h">What&rsquo;s on near you?</h1>
     <p class="hero-sub">Find local events with Ask HAPPZ AI.</p>
     <form class="askbar" id="askbar" action="#results" role="search" aria-label="Ask HAPPZ">
-      <label class="sr" for="ask-q">Ask HAPPZ what&rsquo;s on</label>
+      <label class="sr" for="ask-q">Ask HAPPZ what&rsquo;s on (demo with sample events)</label>
       <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
       <input id="ask-q" name="q" type="text" autocomplete="off" placeholder="What&rsquo;s free for the kids this weekend near Newtown?">
-      <button type="submit" class="button">Ask HAPPZ <svg class="icon" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
+      <button type="submit" class="button">Try the demo <svg class="icon" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
     </form>
+    <p class="ask-caption">Sample events · Live search starts in Sydney&rsquo;s Inner West</p>
     <div class="chips" role="group" aria-label="Quick questions">
       <button type="button" class="chip" data-q="What&rsquo;s on tonight?">Tonight</button>
       <button type="button" class="chip" data-q="What&rsquo;s on this weekend?">This weekend</button>
@@ -83,18 +85,14 @@
       <button type="button" class="chip" data-q="Family friendly things to do this weekend">Family friendly</button>
     </div>
   </div>
-  <a class="scroll-cue" href="#screens"><span class="sr">Scroll to see HAPPZ on every screen</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  <a class="scroll-cue" href="platform.html#screens"><span class="sr">Scroll to see HAPPZ on every screen</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
 </section>
 
 <section class="band results-band" id="results" aria-labelledby="results-h"><div class="wrap">
-  <div class="results-head"><h2 id="results-h">Example results</h2><span class="demo-tag">Demo listings</span></div>
-  <p class="ask-note" id="ask-note" hidden>Ask HAPPZ opens to everyone when HAPPZ launches. During the private pilot, these are example listings. <a href="contact.html">Enquire about the pilot</a>.</p>
-  <div class="result-cards">
-    <article class="rcard"><img src="img/demo-family-fun.jpg" alt="Children playing with a parachute at a park family day" loading="lazy" width="484" height="233"><div class="rc-body"><h3>Family Fun in the Park</h3><p><span>Sat, 10 am · Newtown</span><b>Free</b></p></div></article>
-    <article class="rcard"><img src="img/demo-twilight-market.jpg" alt="An evening market with lit stalls and a crowd" loading="lazy" width="483" height="233"><div class="rc-body"><h3>Twilight Makers Market</h3><p><span>Sat, 5 pm · Marrickville</span><b>Free entry</b></p></div></article>
-    <article class="rcard"><img src="img/demo-lantern-workshop.jpg" alt="A child painting a paper lantern at a workshop" loading="lazy" width="483" height="233"><div class="rc-body"><h3>Kids&rsquo; Lantern Workshop</h3><p><span>Sun, 11 am · Enmore</span><b>$10 per child</b></p></div></article>
-  </div>
-  <p class="sample">Illustrative listings and photos, not real events.</p>
+  <div class="results-head"><h2 id="results-h">Try Ask HAPPZ</h2><span class="demo-tag">Sample events</span></div>
+  <div class="understood" id="understood" aria-live="polite"></div>
+  <div class="result-cards" id="result-cards"></div>
+  <p class="sample">Sample events and photos to show how Ask HAPPZ works; they are not real. Live search starts in Sydney&rsquo;s Inner West.</p>
 </div></section>
 
 <section class="band pilot-band" id="pilot" aria-labelledby="pilot-h"><div class="wrap">
@@ -121,80 +119,6 @@
   </div>
   <p class="note center-note">Following, messages, offers and stamp cards, tickets sold on HAPPZ, food-truck stops, performer profiles and the map are built and come after the first pilot stage.</p>
   <div class="actions center-actions"><a class="button" href="contact.html">Enquire about the pilot <svg class="icon"><use href="#i-arrow"/></svg></a></div>
-</div></section>
-
-<section class="band devices-band fit" id="screens" aria-labelledby="screens-h"><div class="wrap">
-  <div class="center">
-    <span class="kicker">One HAPPZ, every screen</span>
-    <h2 id="screens-h">Find it. <span class="grad">Go. Belong.</span></h2>
-    <p class="lead">On your phone when you&rsquo;re out, on a tablet at home with the family, on a laptop when you&rsquo;re running the event. Tap a pin on the live map and see what&rsquo;s happening right there.</p>
-  </div>
-  <div class="stage" role="img" aria-label="HAPPZ on a laptop, an iPad and a phone. The laptop shows Discover with this weekend's events; the iPad shows a council's Twilight Makers Market with its performers and food trucks; the phone shows a live map where HAPPZ pins pop up events one after another: a makers market, a family day in the park, a soul night that is live now and a community garden morning. All invented examples.">
-    <div class="stage-glow" aria-hidden="true"></div>
-    <div class="dev laptop" aria-hidden="true"><div class="lap-screen"><img src="img/device-laptop.jpg" alt="" width="1280" height="800"></div><div class="lap-base"></div></div>
-    <div class="dev ipad" aria-hidden="true"><div class="pad-screen"><img src="img/device-ipad-land.jpg" alt="" width="1180" height="820"></div><div class="pad-shadow"></div></div>
-    <div class="dev mphone" aria-hidden="true">
-      <div class="mp-frame"><div class="mp-screen">
-        <svg class="map" viewBox="0 0 300 640" preserveAspectRatio="xMidYMid slice">
-          <rect width="300" height="640" fill="#170d33"/>
-          <path d="M-20 520 C 60 470, 120 560, 210 500 S 330 470, 340 520 L 340 700 L -20 700 Z" fill="#132a52" opacity=".9"/>
-          <rect x="22" y="150" width="86" height="64" rx="14" fill="#173f33"/>
-          <rect x="182" y="350" width="98" height="78" rx="16" fill="#173f33"/>
-          <circle cx="232" cy="185" r="26" fill="#173f33"/>
-          <g stroke="#2e2158" stroke-width="10" fill="none" stroke-linecap="round">
-            <path d="M-10 120 L 320 160"/><path d="M-10 300 L 320 250"/><path d="M-10 430 L 320 460"/>
-            <path d="M70 -10 L 110 660"/><path d="M190 -10 L 160 660"/><path d="M260 -10 L 280 660"/>
-          </g>
-          <g stroke="#3b2b72" stroke-width="16" fill="none" stroke-linecap="round" opacity=".9"><path d="M-10 360 C 90 340, 170 380, 320 330"/></g>
-          <g stroke="#241a48" stroke-width="4" fill="none"><path d="M20 40 L 300 70"/><path d="M0 200 L 300 215"/><path d="M30 560 L 290 600"/><path d="M140 0 L 135 640"/><path d="M230 0 L 215 640"/></g>
-          <g class="map-labels" fill="rgba(255,255,255,.38)" font-size="11" font-weight="600" letter-spacing="2"><text x="18" y="262">ENMORE</text><text x="150" y="128">NEWTOWN</text><text x="30" y="410">MARRICKVILLE</text><text x="176" y="448">PETERSHAM</text><text x="196" y="545" fill="rgba(140,190,255,.45)" font-style="italic" letter-spacing="1">Cooks River</text></g>
-          <g fill="#ff9503" opacity=".85"><circle cx="48" cy="96" r="4"/><circle cx="250" cy="300" r="4"/><circle cx="120" cy="520" r="4"/><circle cx="280" cy="560" r="4"/><circle cx="150" cy="140" r="4"/></g>
-        </svg>
-        <div class="mp-top"><span class="mp-time">9:41</span><span class="mp-search"><svg class="icon"><use href="#i-search"/></svg>Live map · Inner West</span>
-          <span class="mp-chips"><span class="on">Live now</span><span>Free</span><span>Family</span></span></div>
-        <span class="you"></span>
-        <span class="pin k1" style="--x:28%;--y:40%"><img src="img/icon-white.svg" alt=""></span>
-        <span class="pin k2" style="--x:70%;--y:31%"><img src="img/icon-white.svg" alt=""></span>
-        <span class="pin k3" style="--x:58%;--y:62%"><img src="img/icon-white.svg" alt=""></span>
-        <span class="pin k4" style="--x:26%;--y:74%"><img src="img/icon-white.svg" alt=""></span>
-        <div class="mp-nav"><span class="on"></span><span></span><span></span><span></span></div>
-      </div></div>
-      <div class="pops">
-        <div class="pop k1" style="--x:28%;--y:40%"><span class="pa a-market">🧺</span><span class="pt"><b>Twilight Makers Market</b><i>Sat · 4 pm · Enmore Park</i><em>Free · 4 food trucks</em></span></div>
-        <div class="pop k2" style="--x:70%;--y:31%"><span class="pa a-family">🎈</span><span class="pt"><b>Family Fun Day</b><i>Sun · 10 am · Petersham Park</i><em>Free · face painting</em></span></div>
-        <div class="pop k3" style="--x:58%;--y:62%"><span class="pa a-music">🎷</span><span class="pt"><b>Laneway Soul Night</b><i>Tonight · 7:30 pm · Enmore</i><em class="live">● Live now</em></span></div>
-        <div class="pop k4" style="--x:26%;--y:74%"><span class="pa a-garden">🌱</span><span class="pt"><b>Garden Open Morning</b><i>Sat · 9 am · Marrickville</i><em>Free · seed swap</em></span></div>
-      </div>
-    </div>
-  </div>
-  <p class="stage-note">Live map concept, being built now. Events, venues and screens show invented examples.</p>
-</div></section>
-
-<section class="strip" aria-label="Who HAPPZ is for"><div class="wrap">
-  <p class="label">For everyone who makes a place feel like home</p>
-  <ul class="chips">
-    <li>Families</li><li>Councils</li><li>Community groups</li><li>Sports clubs</li><li>Markets &amp; makers</li><li>Festivals &amp; culture</li><li>Volunteers &amp; causes</li><li>Live music venues</li><li>Pubs &amp; clubs</li><li>Food trucks</li><li>Performers &amp; DJs</li><li>Card shows &amp; games</li>
-  </ul>
-</div></section>
-
-<section class="band moments-band" aria-labelledby="moments-h"><div class="wrap">
-  <div class="center">
-    <span class="kicker">Not just a night out</span>
-    <h2 id="moments-h">Everything that brings <span class="grad">people together.</span></h2>
-    <p class="lead">The best things in a neighbourhood happen when people show up for each other. HAPPZ puts all of it in one place, for every age and every kind of day.</p>
-  </div>
-  <ul class="moments">
-    <li class="m-big m-market"><span class="m-emoji" aria-hidden="true">🧺</span><span class="m-kind">Markets &amp; makers</span><h3>Saturday at the market</h3><p>Stalls, makers, food trucks and music, with the council&rsquo;s road closures in the same place.</p></li>
-    <li class="m-family"><span class="m-emoji" aria-hidden="true">🎈</span><span class="m-kind">Family days</span><h3>Somewhere for the kids</h3><p>Free days in the park, workshops and face painting, filtered by budget.</p></li>
-    <li class="m-sport"><span class="m-emoji" aria-hidden="true">⚽</span><span class="m-kind">Sport &amp; recreation</span><h3>Come and play</h3><p>Club days, barefoot bowls, park runs and come-and-try sessions.</p></li>
-    <li class="m-culture"><span class="m-emoji" aria-hidden="true">🎭</span><span class="m-kind">Culture &amp; festivals</span><h3>Celebrate together</h3><p>Exhibitions, outdoor cinema, festivals and heritage days.</p></li>
-    <li class="m-music"><span class="m-emoji" aria-hidden="true">🎷</span><span class="m-kind">Live music &amp; nights out</span><h3>Tonight, near you</h3><p>Gigs, comedy, trivia and DJs, with who&rsquo;s on the line-up.</p></li>
-    <li class="m-food"><span class="m-emoji" aria-hidden="true">🌮</span><span class="m-kind">Food on the move</span><h3>Who&rsquo;s serving now</h3><p>Food trucks and mobile caf&eacute;s, where they are and where they&rsquo;ll be next.</p></li>
-    <li class="m-cause"><span class="m-emoji" aria-hidden="true">🌱</span><span class="m-kind">Causes &amp; volunteering</span><h3>Lend a hand</h3><p>Community gardens, clean-ups, fundraisers and groups that need you.</p></li>
-    <li class="m-games"><span class="m-emoji" aria-hidden="true">🃏</span><span class="m-kind">Games &amp; card shows</span><h3>Find your table</h3><p>Trivia, board games, card shows and local play nights.</p></li>
-    <li class="m-outdoor"><span class="m-emoji" aria-hidden="true">🌿</span><span class="m-kind">Outdoors &amp; nature</span><h3>Get outside</h3><p>Guided walks, bush care, picnics and park days.</p></li>
-    <li class="m-big m-council"><span class="m-emoji" aria-hidden="true">🏛️</span><span class="m-kind">Your council, your street</span><h3>Know what&rsquo;s changing nearby</h3><p>Verified council updates about your suburb (closures, works and community news) next to what&rsquo;s on.</p></li>
-  </ul>
 </div></section>
 
 <section class="band ai-band fit" id="ai" aria-labelledby="ai-h"><div class="wrap">
@@ -231,156 +155,12 @@
   
 </div></section>
 
-<section class="band fit" id="discover" aria-labelledby="app-h"><div class="wrap">
-  <div class="center">
-    <span class="kicker">Inside the app</span>
-    <h2 id="app-h">Built for a night out, not a scroll</h2>
-    <p class="lead">Screens from the HAPPZ Live app as it is being built. The venues and events shown are invented sample data.</p>
-  </div>
-
-  <div class="features swipe">
-  <div class="feature">
-    <div class="media pink"><div class="phone "><img src="img/live.png" alt="The Discover screen: a gig that is live now, with its time, price, venue and opening hours (invented sample data)." width="390" height="740"></div></div>
-    <div>
-      <span class="kicker">Discover</span>
-      <h2>See what&rsquo;s on, right where you are</h2>
-      <p class="lead">Live now, tonight, this weekend: from the venues, councils, groups, food trucks and performers around you.</p>
-      <ul class="ticks">
-        <li><svg class="icon"><use href="#i-check"/></svg><span><strong>Now first.</strong> What&rsquo;s on this minute and tonight, then everything coming up.</span></li>
-        <li><svg class="icon"><use href="#i-check"/></svg><span><strong>Local by default.</strong> Your suburb, with one tap to see everywhere.</span></li>
-        <li><svg class="icon"><use href="#i-check"/></svg><span><strong>From the source.</strong> Listings come from verified organisers, not scraped feeds.</span></li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="feature flip">
-    <div class="media blue"><div class="phone "><img src="img/lineup.png" alt="An event page's Who's involved section: the council organiser, an acoustic duo and a face painter performing, and four food trucks serving (invented sample data)." width="390" height="740"></div></div>
-    <div>
-      <span class="kicker">Event pages</span>
-      <h2>Who&rsquo;s playing, who&rsquo;s serving, how to get in</h2>
-      <p class="lead">Every event shows when and where, the price, the line-up and the food trucks confirmed by the organiser, plus where the information came from.</p>
-      <ul class="ticks">
-        <li><svg class="icon"><use href="#i-check"/></svg><span><strong>Line-ups and food trucks.</strong> Performers and vendors confirm before they&rsquo;re shown.</span></li>
-        <li><svg class="icon"><use href="#i-check"/></svg><span><strong>Tickets stay with the venue.</strong> We send people to the venue&rsquo;s own ticket or booking page.</span></li>
-        <li><svg class="icon"><use href="#i-check"/></svg><span><strong>Directions in one tap.</strong> Open the address in your maps app.</span></li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="feature">
-    <div class="media gold"><div class="phone "><img src="img/saved.png" alt="The Saved screen listing changes to your plans: one event cancelled and one at a new time." width="390" height="740"></div></div>
-    <div>
-      <span class="kicker">Saved</span>
-      <h2>Know the moment your plans change</h2>
-      <p class="lead">Save an event with the heart. If it moves, changes time or is cancelled, you&rsquo;ll hear about it.</p>
-      <ul class="ticks">
-        <li><svg class="icon"><use href="#i-check"/></svg><span><strong>Changes to your plans.</strong> New times, new places and cancellations in one list.</span></li>
-        <li><svg class="icon"><use href="#i-check"/></svg><span><strong>Now and was.</strong> See exactly what changed.</span></li>
-        <li><svg class="icon"><use href="#i-check"/></svg><span><strong>Only you see it.</strong> Organisers are never told who saved their event.</span></li>
-      </ul>
-    </div>
-  </div>
-</div>
-</div></section>
-
-<section class="band alt fit" id="platform" aria-labelledby="platform-h"><div class="wrap">
-  <div class="center">
-    <span class="kicker">The platform</span>
-    <h2 id="platform-h">Everything local, <span class="grad">connected.</span></h2>
-    <p class="lead">HAPPZ is many building blocks working as one: for the people going out, the places and groups running things, and the councils looking after the neighbourhood.</p>
-    <ul class="legend" aria-label="What the labels mean">
-      <li><span class="st built" aria-hidden="true"></span>Built and tested (only some are switched on in the pilot: see <a href="#pilot">What you can try</a>)</li>
-      <li><span class="st building" aria-hidden="true"></span>Building now</li>
-      <li><span class="st planned" aria-hidden="true"></span>On the roadmap</li>
-    </ul>
-  </div>
-
-  <p class="swipe-hint">Swipe to see every part of HAPPZ</p>
-  <div class="universe swipe">
-    <div class="group">
-      <h3 class="g-title"><svg class="icon"><use href="#i-pin"/></svg>HAPPZ Discover <small>for people</small></h3>
-      <ul class="tiles">
-        <li><svg class="icon"><use href="#i-pin"/></svg>What&rsquo;s on near you<span class="st built"><span class="sr">(built and tested)</span></span></li>
-        <li><svg class="icon"><use href="#i-spark"/></svg>Ask HAPPZ<span class="st built"><span class="sr">(built and tested)</span></span></li>
-        <li><svg class="icon"><use href="#i-live"/></svg>Live right now<span class="st built"><span class="sr">(built and tested)</span></span></li>
-        <li><svg class="icon"><use href="#i-heart"/></svg>Saved &amp; change alerts<span class="st built"><span class="sr">(built and tested)</span></span></li>
-        <li><svg class="icon"><use href="#i-bell"/></svg>Follow venues &amp; acts<span class="st built"><span class="sr">(built and tested)</span></span></li>
-        <li><svg class="icon"><use href="#i-gift"/></svg>Offers &amp; stamp cards<span class="st built"><span class="sr">(built and tested)</span></span></li>
-        <li><svg class="icon"><use href="#i-ticket"/></svg>Tickets on HAPPZ<span class="st building"><span class="sr">(building now)</span></span></li>
-        <li><svg class="icon"><use href="#i-chat"/></svg>Message organisers<span class="st built"><span class="sr">(built and tested)</span></span></li>
-        <li><svg class="icon"><use href="#i-heart"/></svg>Personal picks<span class="st building"><span class="sr">(building now)</span></span></li>
-        <li><svg class="icon"><use href="#i-map"/></svg>Live map<span class="st building"><span class="sr">(building now)</span></span></li>
-      </ul>
-    </div>
-    <div class="group">
-      <h3 class="g-title"><svg class="icon"><use href="#i-users"/></svg>Community <small>for neighbourhoods</small></h3>
-      <ul class="tiles">
-        <li><svg class="icon"><use href="#i-council"/></svg>Council events<span class="st built"><span class="sr">(built and tested)</span></span></li>
-        <li><svg class="icon"><use href="#i-bell"/></svg>Council updates<span class="st built"><span class="sr">(built and tested)</span></span></li>
-        <li><svg class="icon"><use href="#i-users"/></svg>Community groups<span class="st built"><span class="sr">(built and tested)</span></span></li>
-        <li><svg class="icon"><use href="#i-truck"/></svg>Food trucks &amp; mobile cafés<span class="st built"><span class="sr">(built and tested)</span></span></li>
-        <li><svg class="icon"><use href="#i-mic"/></svg>Performers, DJs &amp; line-ups<span class="st built"><span class="sr">(built and tested)</span></span></li>
-        <li><svg class="icon"><use href="#i-cards"/></svg>Card shows &amp; local play<span class="st built"><span class="sr">(built and tested)</span></span></li>
-      </ul>
-    </div>
-    <div class="group">
-      <h3 class="g-title"><svg class="icon"><use href="#i-cal"/></svg>Connect &amp; Business <small>for organisers</small></h3>
-      <ul class="tiles">
-        <li><svg class="icon"><use href="#i-link"/></svg>Keep your own ticketing<span class="st built"><span class="sr">(built and tested)</span></span></li>
-        <li><svg class="icon"><use href="#i-feed"/></svg>Calendar &amp; ticket feeds<span class="st built"><span class="sr">(built and tested)</span></span></li>
-        <li><svg class="icon"><use href="#i-cal"/></svg>Events, series &amp; changes<span class="st built"><span class="sr">(built and tested)</span></span></li>
-        <li><svg class="icon"><use href="#i-wand"/></svg>Event drafting from text<span class="st built"><span class="sr">(built and tested)</span></span></li>
-        <li><svg class="icon"><use href="#i-clock"/></svg>Best-date check<span class="st built"><span class="sr">(built and tested)</span></span></li>
-        <li><svg class="icon"><use href="#i-chart"/></svg>Insights<span class="st built"><span class="sr">(built and tested)</span></span></li>
-        <li><svg class="icon"><use href="#i-scan"/></svg>HAPPZ Staff door scanner<span class="st built"><span class="sr">(built and tested)</span></span></li>
-        <li><svg class="icon"><use href="#i-link"/></svg>Eventbrite &amp; Facebook links<span class="st building"><span class="sr">(building now)</span></span></li>
-      </ul>
-    </div>
-    <div class="group">
-      <h3 class="g-title"><svg class="icon"><use href="#i-globe"/></svg>What comes next <small>the bigger picture</small></h3>
-      <ul class="tiles">
-        <li><svg class="icon"><use href="#i-spark"/></svg>HAPPZ AI learning engine<span class="st building"><span class="sr">(building now)</span></span></li>
-        <li><svg class="icon"><use href="#i-phone"/></svg>iPhone app<span class="st building"><span class="sr">(building now)</span></span></li>
-        <li><svg class="icon"><use href="#i-phone"/></svg>Android app<span class="st planned"><span class="sr">(on the roadmap)</span></span></li>
-        <li><svg class="icon"><use href="#i-city"/></svg>HAPPZ City for councils<span class="st planned"><span class="sr">(on the roadmap)</span></span></li>
-        <li><svg class="icon"><use href="#i-puzzle"/></svg>HAPPZ Extensions<span class="st planned"><span class="sr">(on the roadmap)</span></span></li>
-        <li><svg class="icon"><use href="#i-globe"/></svg>More cities<span class="st planned"><span class="sr">(on the roadmap)</span></span></li>
-      </ul>
-    </div>
-  </div>
-</div></section>
-
-<section class="band alt" aria-labelledby="road-h"><div class="wrap">
-  <div class="center">
-    <span class="kicker">Where we&rsquo;re heading</span>
-    <h2 id="road-h">From one neighbourhood <span class="grad">to every city.</span></h2>
-    <p class="lead">We&rsquo;re starting small and local on purpose, so every listing is real and every organiser is checked. Then we grow.</p>
-  </div>
-  <ol class="road">
-    <li class="now"><span class="road-tag">Now</span><h3>Inner West, Sydney</h3><p>A private pilot with local venues, councils and community groups, tested with real people on their own phones.</p></li>
-    <li><span class="road-tag">Next</span><h3>All of Sydney, in your pocket</h3><p>The iPhone and Android apps, more venues linking their own ticketing and calendars, and HAPPZ AI across the city.</p></li>
-    <li><span class="road-tag">Then</span><h3>Cities across Australia</h3><p>HAPPZ City for councils (official notices and night-time insights) and HAPPZ Extensions, so partners can build on the platform.</p></li>
-  </ol>
-</div></section>
-
-<section class="band" aria-labelledby="principles"><div class="wrap">
-  <div class="center">
-    <span class="kicker">How we work</span>
-    <h2 id="principles">Trust, built in</h2>
-  </div>
-  <div class="cards">
-    <div class="card"><span class="tile pink"><svg class="icon"><use href="#i-link"/></svg></span><h3>Venues keep their systems</h3><p>We link to existing ticketing, booking and membership, and use feeds and APIs only where the venue permits it.</p></div>
-    <div class="card"><span class="tile gold"><svg class="icon"><use href="#i-shield"/></svg></span><h3>Organisers are checked</h3><p>A venue, council or group is verified before its events go public, and new organisers are reviewed by HAPPZ.</p></div>
-    <div class="card"><span class="tile cyan"><svg class="icon"><use href="#i-lock"/></svg></span><h3>Private stays private</h3><p>Who can see a private event is enforced by our servers, and we never tell organisers who saved their event.</p></div>
-    <div class="card"><span class="tile blue"><svg class="icon"><use href="#i-spark"/></svg></span><h3>AI that&rsquo;s ours, with a person in charge</h3><p>HAPPZ AI runs on HAPPZ&rsquo;s own servers, answers from real listings and explains itself. Anything with real consequences needs a person to approve it.</p></div>
-  </div>
-</div></section>
-
 <section class="band" aria-labelledby="cta-h" style="padding-top:0"><div class="wrap">
   <div class="cta">
-    <h2 id="cta-h">Run a venue, council, group, food truck or act?</h2>
-    <p class="lead">We&rsquo;re preparing a private pilot in Sydney&rsquo;s Inner West with a small number of local organisers. Tell us about yours.</p>
-    <div class="actions"><a class="button" href="contact.html">Talk to us <svg class="icon"><use href="#i-arrow"/></svg></a><a class="button ghost" href="organisers.html">How it works</a></div>
+    <span class="kicker">For venues, councils and groups</span>
+    <h2 id="cta-h">Reach more locals. <span class="grad">Keep your ticketing.</span></h2>
+    <p class="lead">List your events once and HAPPZ puts them in front of people nearby who are looking for exactly that. Tickets and bookings stay on the system you already use; HAPPZ sends people there.</p>
+    <div class="actions"><a class="button" href="organisers.html">How it works for organisers <svg class="icon"><use href="#i-arrow"/></svg></a><a class="button ghost" href="contact.html">Enquire about the pilot</a></div>
   </div>
 </div></section>
 </main>
@@ -390,7 +170,7 @@
       <img src="img/logo.svg" alt="HAPPZ" width="112" height="44">
       <p>Where communities come together. Everything happening around you in one place, powered by HAPPZ AI. Built in Australia.</p>
     </div>
-    <div><h2>Product</h2><ul><li><a href="index.html#ai">HAPPZ AI</a></li><li><a href="index.html#discover">HAPPZ Discover</a></li><li><a href="organisers.html#connect">HAPPZ Connect</a></li><li><a href="organisers.html#business">HAPPZ Business</a></li></ul></div>
+    <div><h2>Product</h2><ul><li><a href="index.html#ai">HAPPZ AI</a></li><li><a href="platform.html#discover">HAPPZ Discover</a></li><li><a href="organisers.html#connect">HAPPZ Connect</a></li><li><a href="organisers.html#business">HAPPZ Business</a></li></ul></div>
     <div><h2>Company</h2><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
     <div><h2>Get in touch</h2><ul><li><a href="mailto:admin@happz.live">admin@happz.live</a></li><li><a href="organisers.html">List your events</a></li></ul></div>
   </div>
@@ -398,10 +178,108 @@
 </div></footer>
 <script>
 (function () {
-  var f = document.getElementById("askbar"), q = document.getElementById("ask-q"), note = document.getElementById("ask-note");
-  function show() { note.hidden = false; document.getElementById("results").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
-  f.addEventListener("submit", function (e) { e.preventDefault(); show(); });
-  document.querySelectorAll(".chip[data-q]").forEach(function (b) { b.addEventListener("click", function () { q.value = b.getAttribute("data-q"); q.focus(); }); });
+  // Ask HAPPZ demo: sample events only, searched in this page. Live search runs on HAPPZ's own servers at launch.
+  var E = [
+    { t: "Family Fun in the Park", day: "Sat", h: 10, sub: "Newtown", price: 0, priceText: "Free", tags: ["family", "outdoors"], kind: "family", img: "img/demo-family-fun.jpg", about: "Parachute games, face painting and food trucks on the park lawn." },
+    { t: "Twilight Makers Market", day: "Sat", h: 17, sub: "Marrickville", price: 0, priceText: "Free entry", tags: ["market", "family"], kind: "market", img: "img/demo-twilight-market.jpg", about: "Local makers, street food and string lights in a laneway market." },
+    { t: "Kids\u2019 Lantern Workshop", day: "Sun", h: 11, sub: "Enmore", price: 10, priceText: "$10 per child", tags: ["family", "workshop"], kind: "workshop", img: "img/demo-lantern-workshop.jpg", about: "Paint and build a paper lantern to take home. Materials included." },
+    { t: "Laneway Jazz Night", day: "Fri", h: 20, sub: "Enmore", price: 15, priceText: "$15", tags: ["music"], kind: "music", about: "A four-piece jazz band in a small laneway bar. 18+." },
+    { t: "Comedy Cellar Open Mic", day: "Fri", h: 19, sub: "Petersham", price: 12, priceText: "$12", tags: ["comedy"], kind: "comedy", about: "Ten new acts, five minutes each, in a basement room. 18+." },
+    { t: "Riverside Morning Yoga", day: "Sun", h: 8, sub: "Dulwich Hill", price: 0, priceText: "Free", tags: ["fitness", "outdoors"], kind: "fitness", about: "An easy all-levels class on the grass. Bring a mat." },
+    { t: "Roasters Trivia Night", day: "Wed", h: 19, sub: "Marrickville", price: 0, priceText: "Free", tags: ["trivia"], kind: "trivia", about: "Teams of up to six. Prizes for the top three." },
+    { t: "Kids\u2019 Footy Clinic", day: "Sat", h: 9, sub: "Leichhardt", price: 0, priceText: "Free", tags: ["family", "sport", "outdoors"], kind: "sport", about: "Skills and games for ages 6 to 12 with local coaches." }
+  ];
+  var DAYS = { mon: "Mon", tue: "Tue", wed: "Wed", thu: "Thu", fri: "Fri", sat: "Sat", sun: "Sun" };
+  var LONG = { Mon: "Monday", Tue: "Tuesday", Wed: "Wednesday", Thu: "Thursday", Fri: "Friday", Sat: "Saturday", Sun: "Sunday" };
+  var SUBS = ["Newtown", "Marrickville", "Enmore", "Petersham", "Dulwich Hill", "Leichhardt"];
+  var KINDS = { music: ["music", "jazz", "gig", "band", "live"], comedy: ["comedy", "funny", "stand-up", "open mic"], market: ["market", "makers", "stalls"], trivia: ["trivia", "quiz"], fitness: ["yoga", "fitness", "exercise"], sport: ["footy", "sport", "football"], workshop: ["workshop", "craft", "make"] };
+  var f = {};
+  function when(e) { var h = e.h % 12 || 12; return e.day + ", " + h + (e.h < 12 ? " am" : " pm"); }
+  function part(h) { return h < 12 ? "morning" : h < 17 ? "afternoon" : "evening"; }
+  function parse(q) {
+    var t = " " + q.toLowerCase().replace(/[\u2019']/g, "") + " ", n = {}, m;
+    if (/\bfree\b/.test(t)) n.free = true;
+    if ((m = /(under|less than|below|up to)\s*\$?\s*(\d+)/.exec(t))) n.max = +m[2];
+    if (/\b(tonight|today)\b/.test(t)) { n.days = ["Fri"]; n.tonight = true; }
+    if (/\bweekend\b/.test(t)) n.days = ["Sat", "Sun"];
+    var d = []; for (var k in DAYS) if (new RegExp("\\b" + k + "(day|urday|nesday|sday|rsday)?s?\\b").test(t)) d.push(DAYS[k]);
+    if (d.length) n.days = d;
+    if (/\bmorning\b/.test(t)) n.part = "morning"; else if (/\b(evening|night|tonight)\b/.test(t)) n.part = "evening"; else if (/\bafternoon\b/.test(t)) n.part = "afternoon";
+    if (/\b(kids?|family|children|child)\b/.test(t)) n.family = true;
+    SUBS.forEach(function (s) { if (t.indexOf(s.toLowerCase()) >= 0) n.sub = s; });
+    for (var kind in KINDS) if (KINDS[kind].some(function (w) { return t.indexOf(w) >= 0; })) n.kind = kind;
+    return n;
+  }
+  function matches(e) {
+    if (f.free && e.price !== 0) return false;
+    if (f.max != null && e.price > f.max) return false;
+    if (f.days && f.days.indexOf(e.day) < 0) return false;
+    if (f.part && part(e.h) !== f.part) return false;
+    if (f.family && e.tags.indexOf("family") < 0) return false;
+    if (f.sub && e.sub !== f.sub) return false;
+    if (f.kind && e.kind !== f.kind) return false;
+    return true;
+  }
+  function reason(e) {
+    var r = [e.price === 0 ? "Free" : e.priceText];
+    if (e.tags.indexOf("family") >= 0) r.push("Family-friendly");
+    r.push(LONG[e.day] + " " + part(e.h));
+    if (f.sub) r.push("In " + e.sub); else r.push(e.sub);
+    return r.join(" · ");
+  }
+  function labels() {
+    var l = [];
+    if (f.free) l.push(["free", "Free"]);
+    if (f.max != null) l.push(["max", "Under $" + f.max]);
+    if (f.days) l.push(["days", f.tonight ? "Tonight (Friday in this demo)" : f.days.map(function (d) { return LONG[d]; }).join(" or ")]);
+    if (f.part) l.push(["part", f.part[0].toUpperCase() + f.part.slice(1)]);
+    if (f.family) l.push(["family", "Family-friendly"]);
+    if (f.sub) l.push(["sub", f.sub]);
+    if (f.kind) l.push(["kind", f.kind[0].toUpperCase() + f.kind.slice(1)]);
+    return l;
+  }
+  var cards = document.getElementById("result-cards"), und = document.getElementById("understood");
+  function render(asked) {
+    var hits = E.filter(matches), l = labels();
+    und.innerHTML = "";
+    if (asked) {
+      var p = document.createElement("p"); p.className = "und-line";
+      p.textContent = l.length ? "HAPPZ understood:" : "Showing what\u2019s on this week:";
+      und.appendChild(p);
+      l.forEach(function (x) { var b = document.createElement("button"); b.type = "button"; b.className = "und-chip"; b.textContent = x[1] + " \u00d7"; b.setAttribute("aria-label", "Remove " + x[1]); b.onclick = function () { delete f[x[0]]; if (x[0] === "days") delete f.tonight; render(true); }; und.appendChild(b); });
+      if (l.length) { var c = document.createElement("button"); c.type = "button"; c.className = "und-clear"; c.textContent = "New search"; c.onclick = function () { f = {}; q.value = ""; render(true); q.focus(); }; und.appendChild(c); }
+      var tip = document.createElement("p"); tip.className = "und-tip";
+      tip.textContent = hits.length ? (hits.length + (hits.length === 1 ? " event matches" : " events match") + ". Try a follow-up: \u201cSaturday only\u201d, \u201cunder $15\u201d, \u201cin Enmore\u201d.") : "Nothing in the sample events matches all of that. Remove a filter above, or try \u201cthis weekend\u201d.";
+      und.appendChild(tip);
+    }
+    cards.innerHTML = "";
+    (asked ? hits : E.slice(0, 3)).forEach(function (e, i) {
+      var a = document.createElement("article"); a.className = "rcard";
+      var art = e.img ? '<img src="' + e.img + '" alt="" loading="lazy" width="484" height="233">' : '<div class="rc-art k-' + e.kind + '" aria-hidden="true"></div>';
+      a.innerHTML = art + '<div class="rc-body"><h3></h3><p><span class="when"></span><b class="price"></b></p><p class="why"></p><button type="button" class="view" aria-expanded="false">View event</button><div class="more" hidden><p class="about"></p><p class="demo-note">Sample event. In HAPPZ this opens the event&rsquo;s page, with tickets from the venue&rsquo;s own site.</p></div></div>';
+      a.querySelector("h3").textContent = e.t;
+      a.querySelector(".when").textContent = when(e) + " \u00b7 " + e.sub;
+      a.querySelector(".price").textContent = e.priceText;
+      a.querySelector(".why").textContent = reason(e);
+      a.querySelector(".about").textContent = e.about;
+      var v = a.querySelector(".view"), more = a.querySelector(".more");
+      v.onclick = function () { var open = more.hidden; more.hidden = !open; v.setAttribute("aria-expanded", String(open)); v.textContent = open ? "Hide details" : "View event"; };
+      cards.appendChild(a);
+    });
+  }
+  var form = document.getElementById("askbar"), q = document.getElementById("ask-q");
+  function ask(text) {
+    var n = parse(text);
+    var followUp = /^\s*(only|just|and|also|but|what about|cheaper|under|in |on |saturday|sunday|friday|morning|evening)/i.test(text) || Object.keys(n).length <= 1;
+    if (!followUp) f = {};
+    for (var k in n) f[k] = n[k];
+    if (/cheaper/i.test(text) && f.max == null) f.max = 12;
+    render(true);
+    document.getElementById("results").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  }
+  form.addEventListener("submit", function (e) { e.preventDefault(); ask(q.value || q.placeholder); });
+  document.querySelectorAll(".chip[data-q]").forEach(function (b) { b.addEventListener("click", function () { q.value = b.getAttribute("data-q"); ask(q.value); }); });
+  render(false);
 })();
 </script>
 </body>

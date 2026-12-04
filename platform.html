@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Platform | HAPPZ Live</title>
+<meta name="description" content="HAPPZ Live brings communities together: markets, family days, sport, culture, live music, council news and causes, in one place with HAPPZ AI, straight from the people who make it happen.">
+<meta property="og:title" content="HAPPZ Live: where communities come together">
+<meta property="og:description" content="Markets, family days, sport, culture, live music, council news and causes, in one place with HAPPZ AI.">
+<meta property="og:site_name" content="HAPPZ Live">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#190c36">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 3v4M17 5h4M5 17v4M3 19h4"/></symbol>
+  <symbol id="i-live" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49M7.76 16.24a6 6 0 0 1 0-8.49M19.07 4.93a10 10 0 0 1 0 14.14M4.93 19.07a10 10 0 0 1 0-14.14"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 3 3 6v15l6-3 6 3 6-3V3l-6 3-6-3z"/><path d="M9 3v15M15 6v15"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-council" viewBox="0 0 24 24"><path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2l9 5H3z"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C9 3 12 8 12 8s3-5 4.5-5a2.5 2.5 0 0 1 0 5"/></symbol>
+  <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 16 4-4 3 3 5-6"/></symbol>
+  <symbol id="i-cards" viewBox="0 0 24 24"><rect x="2" y="6" width="13" height="16" rx="2"/><path d="M7 2h13a2 2 0 0 1 2 2v14"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></symbol>
+  <symbol id="i-city" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/><path d="M9 9v.01M9 12v.01M9 15v.01M9 18v.01"/></symbol>
+  <symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M4 4h6v2.5a2 2 0 1 0 4 0V4h6v6h-2.5a2 2 0 1 0 0 4H20v6H4z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-wand" viewBox="0 0 24 24"><path d="M15 4V2M15 16v-2M8 9h2M20 9h2M17.8 11.8 19 13M17.8 6.2 19 5M3 21l9-9M12.2 6.2 11 5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+  <symbol id="i-feed" viewBox="0 0 24 24"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html"><img src="img/logo.svg" alt="HAPPZ home" width="112" height="44"></a>
+  <nav class="main" aria-label="Main"><ul>
+    <li><a href="index.html#results">Explore</a></li>
+    <li><a href="index.html#ai">HAPPZ AI</a></li>
+    <li><a href="platform.html" aria-current="page">Platform</a></li>
+    <li><a href="organisers.html">For organisers</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul></nav>
+  <a class="button small outline" href="contact.html">Enquire<span class="hide-sm"> about the pilot</span></a>
+</div></header>
+<main id="main">
+<section class="page-head"><div class="wrap">
+  <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Platform</span>
+  <h1>Everything HAPPZ <span class="grad">does and will do.</span></h1>
+  <p class="lead">The full picture: the screens, what&rsquo;s built and tested, the map concept and the roadmap. For what&rsquo;s switched on in the private pilot today, see <a href="index.html#pilot">What you can try</a>.</p>
+</div></section>
+
+<section class="band devices-band fit" id="screens" aria-labelledby="screens-h"><div class="wrap">
+  <div class="center">
+    <span class="kicker">One HAPPZ, every screen</span>
+    <h2 id="screens-h">Find it. <span class="grad">Go. Belong.</span></h2>
+    <p class="lead">On your phone when you&rsquo;re out, on a tablet at home with the family, on a laptop when you&rsquo;re running the event. Tap a pin on the live map and see what&rsquo;s happening right there.</p>
+  </div>
+  <div class="stage" role="img" aria-label="HAPPZ on a laptop, an iPad and a phone. The laptop shows Discover with this weekend's events; the iPad shows a council's Twilight Makers Market with its performers and food trucks; the phone shows a live map where HAPPZ pins pop up events one after another: a makers market, a family day in the park, a soul night that is live now and a community garden morning. All invented examples.">
+    <div class="stage-glow" aria-hidden="true"></div>
+    <div class="dev laptop" aria-hidden="true"><div class="lap-screen"><img src="img/device-laptop.jpg" alt="" width="1280" height="800"></div><div class="lap-base"></div></div>
+    <div class="dev ipad" aria-hidden="true"><div class="pad-screen"><img src="img/device-ipad-land.jpg" alt="" width="1180" height="820"></div><div class="pad-shadow"></div></div>
+    <div class="dev mphone" aria-hidden="true">
+      <div class="mp-frame"><div class="mp-screen">
+        <svg class="map" viewBox="0 0 300 640" preserveAspectRatio="xMidYMid slice">
+          <rect width="300" height="640" fill="#170d33"/>
+          <path d="M-20 520 C 60 470, 120 560, 210 500 S 330 470, 340 520 L 340 700 L -20 700 Z" fill="#132a52" opacity=".9"/>
+          <rect x="22" y="150" width="86" height="64" rx="14" fill="#173f33"/>
+          <rect x="182" y="350" width="98" height="78" rx="16" fill="#173f33"/>
+          <circle cx="232" cy="185" r="26" fill="#173f33"/>
+          <g stroke="#2e2158" stroke-width="10" fill="none" stroke-linecap="round">
+            <path d="M-10 120 L 320 160"/><path d="M-10 300 L 320 250"/><path d="M-10 430 L 320 460"/>
+            <path d="M70 -10 L 110 660"/><path d="M190 -10 L 160 660"/><path d="M260 -10 L 280 660"/>
+          </g>
+          <g stroke="#3b2b72" stroke-width="16" fill="none" stroke-linecap="round" opacity=".9"><path d="M-10 360 C 90 340, 170 380, 320 330"/></g>
+          <g stroke="#241a48" stroke-width="4" fill="none"><path d="M20 40 L 300 70"/><path d="M0 200 L 300 215"/><path d="M30 560 L 290 600"/><path d="M140 0 L 135 640"/><path d="M230 0 L 215 640"/></g>
+          <g class="map-labels" fill="rgba(255,255,255,.38)" font-size="11" font-weight="600" letter-spacing="2"><text x="18" y="262">ENMORE</text><text x="150" y="128">NEWTOWN</text><text x="30" y="410">MARRICKVILLE</text><text x="176" y="448">PETERSHAM</text><text x="196" y="545" fill="rgba(140,190,255,.45)" font-style="italic" letter-spacing="1">Cooks River</text></g>
+          <g fill="#ff9503" opacity=".85"><circle cx="48" cy="96" r="4"/><circle cx="250" cy="300" r="4"/><circle cx="120" cy="520" r="4"/><circle cx="280" cy="560" r="4"/><circle cx="150" cy="140" r="4"/></g>
+        </svg>
+        <div class="mp-top"><span class="mp-time">9:41</span><span class="mp-search"><svg class="icon"><use href="#i-search"/></svg>Live map · Inner West</span>
+          <span class="mp-chips"><span class="on">Live now</span><span>Free</span><span>Family</span></span></div>
+        <span class="you"></span>
+        <span class="pin k1" style="--x:28%;--y:40%"><img src="img/icon-white.svg" alt=""></span>
+        <span class="pin k2" style="--x:70%;--y:31%"><img src="img/icon-white.svg" alt=""></span>
+        <span class="pin k3" style="--x:58%;--y:62%"><img src="img/icon-white.svg" alt=""></span>
+        <span class="pin k4" style="--x:26%;--y:74%"><img src="img/icon-white.svg" alt=""></span>
+        <div class="mp-nav"><span class="on"></span><span></span><span></span><span></span></div>
+      </div></div>
+      <div class="pops">
+        <div class="pop k1" style="--x:28%;--y:40%"><span class="pa a-market">🧺</span><span class="pt"><b>Twilight Makers Market</b><i>Sat · 4 pm · Enmore Park</i><em>Free · 4 food trucks</em></span></div>
+        <div class="pop k2" style="--x:70%;--y:31%"><span class="pa a-family">🎈</span><span class="pt"><b>Family Fun Day</b><i>Sun · 10 am · Petersham Park</i><em>Free · face painting</em></span></div>
+        <div class="pop k3" style="--x:58%;--y:62%"><span class="pa a-music">🎷</span><span class="pt"><b>Laneway Soul Night</b><i>Tonight · 7:30 pm · Enmore</i><em class="live">● Live now</em></span></div>
+        <div class="pop k4" style="--x:26%;--y:74%"><span class="pa a-garden">🌱</span><span class="pt"><b>Garden Open Morning</b><i>Sat · 9 am · Marrickville</i><em>Free · seed swap</em></span></div>
+      </div>
+    </div>
+  </div>
+  <p class="stage-note">Live map concept, being built now. Events, venues and screens show invented examples.</p>
+</div></section>
+
+<section class="strip" aria-label="Who HAPPZ is for"><div class="wrap">
+  <p class="label">For everyone who makes a place feel like home</p>
+  <ul class="chips">
+    <li>Families</li><li>Councils</li><li>Community groups</li><li>Sports clubs</li><li>Markets &amp; makers</li><li>Festivals &amp; culture</li><li>Volunteers &amp; causes</li><li>Live music venues</li><li>Pubs &amp; clubs</li><li>Food trucks</li><li>Performers &amp; DJs</li><li>Card shows &amp; games</li>
+  </ul>
+</div></section>
+
+<section class="band moments-band" aria-labelledby="moments-h"><div class="wrap">
+  <div class="center">
+    <span class="kicker">Not just a night out</span>
+    <h2 id="moments-h">Everything that brings <span class="grad">people together.</span></h2>
+    <p class="lead">The best things in a neighbourhood happen when people show up for each other. HAPPZ puts all of it in one place, for every age and every kind of day.</p>
+  </div>
+  <ul class="moments">
+    <li class="m-big m-market"><span class="m-emoji" aria-hidden="true">🧺</span><span class="m-kind">Markets &amp; makers</span><h3>Saturday at the market</h3><p>Stalls, makers, food trucks and music, with the council&rsquo;s road closures in the same place.</p></li>
+    <li class="m-family"><span class="m-emoji" aria-hidden="true">🎈</span><span class="m-kind">Family days</span><h3>Somewhere for the kids</h3><p>Free days in the park, workshops and face painting, filtered by budget.</p></li>
+    <li class="m-sport"><span class="m-emoji" aria-hidden="true">⚽</span><span class="m-kind">Sport &amp; recreation</span><h3>Come and play</h3><p>Club days, barefoot bowls, park runs and come-and-try sessions.</p></li>
+    <li class="m-culture"><span class="m-emoji" aria-hidden="true">🎭</span><span class="m-kind">Culture &amp; festivals</span><h3>Celebrate together</h3><p>Exhibitions, outdoor cinema, festivals and heritage days.</p></li>
+    <li class="m-music"><span class="m-emoji" aria-hidden="true">🎷</span><span class="m-kind">Live music &amp; nights out</span><h3>Tonight, near you</h3><p>Gigs, comedy, trivia and DJs, with who&rsquo;s on the line-up.</p></li>
+    <li class="m-food"><span class="m-emoji" aria-hidden="true">🌮</span><span class="m-kind">Food on the move</span><h3>Who&rsquo;s serving now</h3><p>Food trucks and mobile caf&eacute;s, where they are and where they&rsquo;ll be next.</p></li>
+    <li class="m-cause"><span class="m-emoji" aria-hidden="true">🌱</span><span class="m-kind">Causes &amp; volunteering</span><h3>Lend a hand</h3><p>Community gardens, clean-ups, fundraisers and groups that need you.</p></li>
+    <li class="m-games"><span class="m-emoji" aria-hidden="true">🃏</span><span class="m-kind">Games &amp; card shows</span><h3>Find your table</h3><p>Trivia, board games, card shows and local play nights.</p></li>
+    <li class="m-outdoor"><span class="m-emoji" aria-hidden="true">🌿</span><span class="m-kind">Outdoors &amp; nature</span><h3>Get outside</h3><p>Guided walks, bush care, picnics and park days.</p></li>
+    <li class="m-big m-council"><span class="m-emoji" aria-hidden="true">🏛️</span><span class="m-kind">Your council, your street</span><h3>Know what&rsquo;s changing nearby</h3><p>Verified council updates about your suburb (closures, works and community news) next to what&rsquo;s on.</p></li>
+  </ul>
+</div></section>
+
+<section class="band fit" id="discover" aria-labelledby="app-h"><div class="wrap">
+  <div class="center">
+    <span class="kicker">Inside the app</span>
+    <h2 id="app-h">Built for a night out, not a scroll</h2>
+    <p class="lead">Screens from the HAPPZ Live app as it is being built. The venues and events shown are invented sample data.</p>
+  </div>
+
+  <div class="features swipe">
+  <div class="feature">
+    <div class="media pink"><div class="phone "><img src="img/live.png" alt="The Discover screen: a gig that is live now, with its time, price, venue and opening hours (invented sample data)." width="390" height="740"></div></div>
+    <div>
+      <span class="kicker">Discover</span>
+      <h2>See what&rsquo;s on, right where you are</h2>
+      <p class="lead">Live now, tonight, this weekend: from the venues, councils, groups, food trucks and performers around you.</p>
+      <ul class="ticks">
+        <li><svg class="icon"><use href="#i-check"/></svg><span><strong>Now first.</strong> What&rsquo;s on this minute and tonight, then everything coming up.</span></li>
+        <li><svg class="icon"><use href="#i-check"/></svg><span><strong>Local by default.</strong> Your suburb, with one tap to see everywhere.</span></li>
+        <li><svg class="icon"><use href="#i-check"/></svg><span><strong>From the source.</strong> Listings come from verified organisers, not scraped feeds.</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="feature flip">
+    <div class="media blue"><div class="phone "><img src="img/lineup.png" alt="An event page's Who's involved section: the council organiser, an acoustic duo and a face painter performing, and four food trucks serving (invented sample data)." width="390" height="740"></div></div>
+    <div>
+      <span class="kicker">Event pages</span>
+      <h2>Who&rsquo;s playing, who&rsquo;s serving, how to get in</h2>
+      <p class="lead">Every event shows when and where, the price, the line-up and the food trucks confirmed by the organiser, plus where the information came from.</p>
+      <ul class="ticks">
+        <li><svg class="icon"><use href="#i-check"/></svg><span><strong>Line-ups and food trucks.</strong> Performers and vendors confirm before they&rsquo;re shown.</span></li>
+        <li><svg class="icon"><use href="#i-check"/></svg><span><strong>Tickets stay with the venue.</strong> We send people to the venue&rsquo;s own ticket or booking page.</span></li>
+        <li><svg class="icon"><use href="#i-check"/></svg><span><strong>Directions in one tap.</strong> Open the address in your maps app.</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="feature">
+    <div class="media gold"><div class="phone "><img src="img/saved.png" alt="The Saved screen listing changes to your plans: one event cancelled and one at a new time." width="390" height="740"></div></div>
+    <div>
+      <span class="kicker">Saved</span>
+      <h2>Know the moment your plans change</h2>
+      <p class="lead">Save an event with the heart. If it moves, changes time or is cancelled, you&rsquo;ll hear about it.</p>
+      <ul class="ticks">
+        <li><svg class="icon"><use href="#i-check"/></svg><span><strong>Changes to your plans.</strong> New times, new places and cancellations in one list.</span></li>
+        <li><svg class="icon"><use href="#i-check"/></svg><span><strong>Now and was.</strong> See exactly what changed.</span></li>
+        <li><svg class="icon"><use href="#i-check"/></svg><span><strong>Only you see it.</strong> Organisers are never told who saved their event.</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+</div></section>
+
+<section class="band alt fit" id="platform" aria-labelledby="platform-h"><div class="wrap">
+  <div class="center">
+    <span class="kicker">The platform</span>
+    <h2 id="platform-h">Everything local, <span class="grad">connected.</span></h2>
+    <p class="lead">HAPPZ is many building blocks working as one: for the people going out, the places and groups running things, and the councils looking after the neighbourhood.</p>
+    <ul class="legend" aria-label="What the labels mean">
+      <li><span class="st built" aria-hidden="true"></span>Built and tested (only some are switched on in the pilot: see <a href="index.html#pilot">What you can try</a>)</li>
+      <li><span class="st building" aria-hidden="true"></span>Building now</li>
+      <li><span class="st planned" aria-hidden="true"></span>On the roadmap</li>
+    </ul>
+  </div>
+
+  <p class="swipe-hint">Swipe to see every part of HAPPZ</p>
+  <div class="universe swipe">
+    <div class="group">
+      <h3 class="g-title"><svg class="icon"><use href="#i-pin"/></svg>HAPPZ Discover <small>for people</small></h3>
+      <ul class="tiles">
+        <li><svg class="icon"><use href="#i-pin"/></svg>What&rsquo;s on near you<span class="st built"><span class="sr">(built and tested)</span></span></li>
+        <li><svg class="icon"><use href="#i-spark"/></svg>Ask HAPPZ<span class="st built"><span class="sr">(built and tested)</span></span></li>
+        <li><svg class="icon"><use href="#i-live"/></svg>Live right now<span class="st built"><span class="sr">(built and tested)</span></span></li>
+        <li><svg class="icon"><use href="#i-heart"/></svg>Saved &amp; change alerts<span class="st built"><span class="sr">(built and tested)</span></span></li>
+        <li><svg class="icon"><use href="#i-bell"/></svg>Follow venues &amp; acts<span class="st built"><span class="sr">(built and tested)</span></span></li>
+        <li><svg class="icon"><use href="#i-gift"/></svg>Offers &amp; stamp cards<span class="st built"><span class="sr">(built and tested)</span></span></li>
+        <li><svg class="icon"><use href="#i-ticket"/></svg>Tickets on HAPPZ<span class="st building"><span class="sr">(building now)</span></span></li>
+        <li><svg class="icon"><use href="#i-chat"/></svg>Message organisers<span class="st built"><span class="sr">(built and tested)</span></span></li>
+        <li><svg class="icon"><use href="#i-heart"/></svg>Personal picks<span class="st building"><span class="sr">(building now)</span></span></li>
+        <li><svg class="icon"><use href="#i-map"/></svg>Live map<span class="st building"><span class="sr">(building now)</span></span></li>
+      </ul>
+    </div>
+    <div class="group">
+      <h3 class="g-title"><svg class="icon"><use href="#i-users"/></svg>Community <small>for neighbourhoods</small></h3>
+      <ul class="tiles">
+        <li><svg class="icon"><use href="#i-council"/></svg>Council events<span class="st built"><span class="sr">(built and tested)</span></span></li>
+        <li><svg class="icon"><use href="#i-bell"/></svg>Council updates<span class="st built"><span class="sr">(built and tested)</span></span></li>
+        <li><svg class="icon"><use href="#i-users"/></svg>Community groups<span class="st built"><span class="sr">(built and tested)</span></span></li>
+        <li><svg class="icon"><use href="#i-truck"/></svg>Food trucks &amp; mobile cafés<span class="st built"><span class="sr">(built and tested)</span></span></li>
+        <li><svg class="icon"><use href="#i-mic"/></svg>Performers, DJs &amp; line-ups<span class="st built"><span class="sr">(built and tested)</span></span></li>
+        <li><svg class="icon"><use href="#i-cards"/></svg>Card shows &amp; local play<span class="st built"><span class="sr">(built and tested)</span></span></li>
+      </ul>
+    </div>
+    <div class="group">
+      <h3 class="g-title"><svg class="icon"><use href="#i-cal"/></svg>Connect &amp; Business <small>for organisers</small></h3>
+      <ul class="tiles">
+        <li><svg class="icon"><use href="#i-link"/></svg>Keep your own ticketing<span class="st built"><span class="sr">(built and tested)</span></span></li>
+        <li><svg class="icon"><use href="#i-feed"/></svg>Calendar &amp; ticket feeds<span class="st built"><span class="sr">(built and tested)</span></span></li>
+        <li><svg class="icon"><use href="#i-cal"/></svg>Events, series &amp; changes<span class="st built"><span class="sr">(built and tested)</span></span></li>
+        <li><svg class="icon"><use href="#i-wand"/></svg>Event drafting from text<span class="st built"><span class="sr">(built and tested)</span></span></li>
+        <li><svg class="icon"><use href="#i-clock"/></svg>Best-date check<span class="st built"><span class="sr">(built and tested)</span></span></li>
+        <li><svg class="icon"><use href="#i-chart"/></svg>Insights<span class="st built"><span class="sr">(built and tested)</span></span></li>
+        <li><svg class="icon"><use href="#i-scan"/></svg>HAPPZ Staff door scanner<span class="st built"><span class="sr">(built and tested)</span></span></li>
+        <li><svg class="icon"><use href="#i-link"/></svg>Eventbrite &amp; Facebook links<span class="st building"><span class="sr">(building now)</span></span></li>
+      </ul>
+    </div>
+    <div class="group">
+      <h3 class="g-title"><svg class="icon"><use href="#i-globe"/></svg>What comes next <small>the bigger picture</small></h3>
+      <ul class="tiles">
+        <li><svg class="icon"><use href="#i-spark"/></svg>HAPPZ AI learning engine<span class="st building"><span class="sr">(building now)</span></span></li>
+        <li><svg class="icon"><use href="#i-phone"/></svg>iPhone app<span class="st building"><span class="sr">(building now)</span></span></li>
+        <li><svg class="icon"><use href="#i-phone"/></svg>Android app<span class="st planned"><span class="sr">(on the roadmap)</span></span></li>
+        <li><svg class="icon"><use href="#i-city"/></svg>HAPPZ City for councils<span class="st planned"><span class="sr">(on the roadmap)</span></span></li>
+        <li><svg class="icon"><use href="#i-puzzle"/></svg>HAPPZ Extensions<span class="st planned"><span class="sr">(on the roadmap)</span></span></li>
+        <li><svg class="icon"><use href="#i-globe"/></svg>More cities<span class="st planned"><span class="sr">(on the roadmap)</span></span></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="band alt" aria-labelledby="road-h"><div class="wrap">
+  <div class="center">
+    <span class="kicker">Where we&rsquo;re heading</span>
+    <h2 id="road-h">From one neighbourhood <span class="grad">to every city.</span></h2>
+    <p class="lead">We&rsquo;re starting small and local on purpose, so every listing is real and every organiser is checked. Then we grow.</p>
+  </div>
+  <ol class="road">
+    <li class="now"><span class="road-tag">Now</span><h3>Inner West, Sydney</h3><p>A private pilot with local venues, councils and community groups, tested with real people on their own phones.</p></li>
+    <li><span class="road-tag">Next</span><h3>All of Sydney, in your pocket</h3><p>The iPhone and Android apps, more venues linking their own ticketing and calendars, and HAPPZ AI across the city.</p></li>
+    <li><span class="road-tag">Then</span><h3>Cities across Australia</h3><p>HAPPZ City for councils (official notices and night-time insights) and HAPPZ Extensions, so partners can build on the platform.</p></li>
+  </ol>
+</div></section>
+
+<section class="band" aria-labelledby="principles"><div class="wrap">
+  <div class="center">
+    <span class="kicker">How we work</span>
+    <h2 id="principles">Trust, built in</h2>
+  </div>
+  <div class="cards">
+    <div class="card"><span class="tile pink"><svg class="icon"><use href="#i-link"/></svg></span><h3>Venues keep their systems</h3><p>We link to existing ticketing, booking and membership, and use feeds and APIs only where the venue permits it.</p></div>
+    <div class="card"><span class="tile gold"><svg class="icon"><use href="#i-shield"/></svg></span><h3>Organisers are checked</h3><p>A venue, council or group is verified before its events go public, and new organisers are reviewed by HAPPZ.</p></div>
+    <div class="card"><span class="tile cyan"><svg class="icon"><use href="#i-lock"/></svg></span><h3>Private stays private</h3><p>Who can see a private event is enforced by our servers, and we never tell organisers who saved their event.</p></div>
+    <div class="card"><span class="tile blue"><svg class="icon"><use href="#i-spark"/></svg></span><h3>AI that&rsquo;s ours, with a person in charge</h3><p>HAPPZ AI runs on HAPPZ&rsquo;s own servers, answers from real listings and explains itself. Anything with real consequences needs a person to approve it.</p></div>
+  </div>
+</div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <div class="foot-grid">
+    <div>
+      <img src="img/logo.svg" alt="HAPPZ" width="112" height="44">
+      <p>Where communities come together. Everything happening around you in one place, powered by HAPPZ AI. Built in Australia.</p>
+    </div>
+    <div><h2>Product</h2><ul><li><a href="index.html#ai">HAPPZ AI</a></li><li><a href="platform.html#discover">HAPPZ Discover</a></li><li><a href="organisers.html#connect">HAPPZ Connect</a></li><li><a href="organisers.html#business">HAPPZ Business</a></li></ul></div>
+    <div><h2>Company</h2><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
+    <div><h2>Get in touch</h2><ul><li><a href="mailto:admin@happz.live">admin@happz.live</a></li><li><a href="organisers.html">List your events</a></li></ul></div>
+  </div>
+  <div class="foot-base"><span>&copy; 2026 HAPPZ PTY LTD (ABN 23 688 324 521). All rights reserved.</span><span>HAPPZ Live is in development.</span></div>
+</div></footer>
+</body>
+</html>
