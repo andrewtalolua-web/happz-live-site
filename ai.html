@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="ai.css">
 <meta name="theme-color" content="#190c36">
 </head>
-<body class="home aip">
+<body class="home aip" data-demo-start="What’s free for the kids near Newtown this weekend?">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
   <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 3v4M17 5h4M5 17v4M3 19h4"/></symbol>
@@ -77,6 +77,7 @@
   <div class="hero-msg">
     <span class="label">HAPPZ AI</span>
     <h1 id="hero-h">The engine behind better local plans.</h1>
+    <p class="own-line"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Built and run by HAPPZ. No outside AI company.</p>
     <p class="lede">Tell HAPPZ what you&rsquo;re looking for, who&rsquo;s coming and what you want to spend. HAPPZ&rsquo;s own engine searches the event listings, explains what fits and keeps up when your plans change.</p>
     <div class="actions">
       <a class="button" href="#try" id="try-btn">Try Ask HAPPZ <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -121,7 +122,6 @@
       </ol>
     </div>
   </div>
-  <p class="owned"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span>Built and run by HAPPZ. Ask HAPPZ is our search; HAPPZ AI is the engine behind it. No outside AI company is involved.</span></p>
 </div></section>
 
 <dialog class="event-dlg" id="event-dlg" aria-labelledby="dlg-title">
@@ -144,8 +144,8 @@
   <ol class="engine">
     <li><span class="num">1</span><h3>Understand the question</h3>
       <p>HAPPZ turns plain English into search criteria: where, when, how much, and who&rsquo;s coming.</p>
-      <div class="vis"><p class="q">&ldquo;What&rsquo;s free for the kids near Newtown this weekend?&rdquo;</p><span class="arrow" aria-hidden="true">&darr;</span>
-        <div class="chips"><span>Free</span><span>Family-friendly</span><span>Near Newtown</span><span>This weekend</span></div>
+      <div class="vis"><p class="q">&ldquo;Live music in Enmore tonight, under $20&rdquo;</p><span class="arrow" aria-hidden="true">&darr;</span>
+        <div class="chips"><span>Live music</span><span>Near Enmore</span><span>Tonight</span><span>Up to $20 each</span></div>
         <p class="note-line">It also reads &ldquo;tonight&rdquo;, &ldquo;next Saturday&rdquo;, &ldquo;Boxing Day&rdquo;, &ldquo;under $30 each&rdquo;, &ldquo;$50 for all of us&rdquo;, &ldquo;for four of us&rdquo;, the kind of event, and access needs such as step-free entry or a hearing loop.</p></div></li>
     <li><span class="num">2</span><h3>Search the event listings</h3>
       <p>Those criteria are matched against the listings you&rsquo;re allowed to see. In the pilot that means published, public events from organisers HAPPZ has approved that haven&rsquo;t finished yet. Cancelled and postponed events drop out.</p>
@@ -157,9 +157,8 @@
         <li><b>Access features</b> the organiser has stated</li></ul></div></li>
     <li><span class="num">3</span><h3>Explain and refine</h3>
       <p>Every result says why it&rsquo;s there. A follow-up changes only what you mention. If a detail is missing, HAPPZ says so instead of guessing; if nothing fits, it says that too, and suggests what to loosen.</p>
-      <div class="vis"><div class="mini"><strong>Family Fun in the Park</strong><em>Free &middot; Family-friendly &middot; Saturday morning &middot; In Newtown</em></div>
-        <span class="arrow" aria-hidden="true">&ldquo;Saturday only&rdquo; &darr;</span>
-        <div class="chips"><span>Free</span><span>Family-friendly</span><span>Near Newtown</span><span class="changed">Saturday</span></div></div></li>
+      <div class="vis"><div class="mini"><strong>Laneway Jazz Night</strong><em>$15, within budget &middot; Friday evening &middot; In Enmore &middot; Live music</em></div>
+        <p class="note-line"><b style="color:#fff">Missing detail:</b> ask for step-free and this listing won&rsquo;t count, because the organiser hasn&rsquo;t said. HAPPZ tells you that rather than guessing.</p></div></li>
   </ol>
 </div></section>
 
@@ -177,24 +176,26 @@
   </ul>
 </div></section>
 
-<section class="band-s cream" id="residents" aria-labelledby="res-h"><div class="wrap aud">
-  <div>
-    <span class="who">For residents</span>
-    <h2 id="res-h">Find something that fits.</h2>
-    <p>It&rsquo;s Friday afternoon. You want something free for the kids, close to home in Newtown, some time this weekend. You type it the way you&rsquo;d text a friend, and HAPPZ shows only what fits, each with the reason.</p>
-    <p>Then plans change: Sunday&rsquo;s out. Type &ldquo;Saturday only&rdquo; and HAPPZ narrows the same search, keeping free, family-friendly and Newtown. When you find one, you book on the organiser&rsquo;s own site.</p>
-    <div class="actions"><a class="button" href="#try">Try Ask HAPPZ <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-  </div>
-  <div class="scenario" aria-label="Example search with sample events">
-    <p class="say">&ldquo;What&rsquo;s free for the kids near Newtown this weekend?&rdquo;</p>
-    <p class="step-l">HAPPZ understood</p>
-    <div class="chips"><span>Free</span><span>Family-friendly</span><span>Near Newtown</span><span>This weekend</span></div>
-    <p class="step-l">3 sample events match</p>
-    <div class="res"><div><b>Family Fun in the Park</b><small>Sat &middot; Free</small></div><div><b>Saturday Storytime and Songs</b><small>Sat &middot; Free</small></div><div><b>Kids&rsquo; Cricket Come-and-Try</b><small>Sun &middot; Free</small></div></div>
-    <p class="say" style="margin-top:16px">&ldquo;Saturday only&rdquo;</p>
-    <p class="step-l">Still free, family-friendly, Newtown</p>
-    <div class="chips"><span>Free</span><span>Family-friendly</span><span>Near Newtown</span><span class="changed">Saturday</span></div>
-  </div>
+<section class="band-s cream" id="residents" aria-labelledby="res-h"><div class="wrap">
+  <span class="who-top">For residents and venues</span>
+  <h2 class="big" id="res-h">From a venue&rsquo;s listing to a night out.</h2>
+  <p class="intro">One sample listing, followed all the way: how a venue&rsquo;s event becomes something a resident can find, and where the booking happens.</p>
+  <ol class="flow">
+    <li><span class="flow-n">1 &middot; The venue lists it</span>
+      <div class="flow-card"><p class="fc-label">Listing on HAPPZ &middot; approved organiser</p>
+        <dl class="fields"><div><dt>Event</dt><dd>Roasters Trivia Night</dd></div><div><dt>When</dt><dd>Wednesday, 7 pm</dd></div><div><dt>Where</dt><dd>Marrickville</dd></div><div><dt>Price</dt><dd>Free</dd></div><div><dt>Kind</dt><dd>Trivia</dd></div><div><dt>Booking</dt><dd>The venue&rsquo;s own page</dd></div></dl></div>
+      <p>The caf&eacute; fills it in, or pastes its own post and checks HAPPZ&rsquo;s draft. HAPPZ approves it.</p></li>
+    <li><span class="flow-n">2 &middot; A resident asks</span>
+      <div class="flow-card"><p class="say">&ldquo;Free trivia in Marrickville on Wednesday&rdquo;</p>
+        <div class="res"><div><b>Roasters Trivia Night</b><small>Wed 7 pm &middot; Free</small></div></div>
+        <p class="fc-why">Matched: Free &middot; Wednesday evening &middot; In Marrickville &middot; Trivia</p></div>
+      <p>Clear details are what let HAPPZ match the question and say why.</p></li>
+    <li><span class="flow-n">3 &middot; They book with the venue</span>
+      <div class="flow-card"><p class="fc-label">On the event</p><span class="fake-btn">Book on the venue&rsquo;s site &#8599;</span>
+        <p class="fc-note">The booking happens on the venue&rsquo;s own page. HAPPZ shows the venue that a tap came from HAPPZ, not who made it.</p></div>
+      <p>The venue keeps its booking system, prices and customers.</p></li>
+  </ol>
+  <div class="flow-actions"><a class="button" href="#try">Try Ask HAPPZ <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="text-link" href="organisers.html">How listing works for venues <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
 </div></section>
 
 <section class="band-s" id="organisers" aria-labelledby="org-h"><div class="wrap aud flip">

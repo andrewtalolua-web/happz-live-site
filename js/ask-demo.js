@@ -290,7 +290,9 @@ const qBox = $("ask-q"), longExample = qBox.placeholder, narrow = matchMedia("(m
 const fitExample = () => { qBox.placeholder = narrow.matches ? "Free for kids near Newtown this weekend?" : longExample; };
 narrow.addEventListener("change", fitExample);
 fitExample();
-run(blank());
+// A page can open the demo on a question (the HAPPZ AI page does), so the first results match what the box shows.
+const startQ = document.body.dataset.demoStart;
+if (startQ) { qBox.value = startQ; run(merge(blank(), interpretRules(startQ, NOW, SUBURBS))); } else run(blank());
 
 // ── The HAPPZ AI section's example: the demo's own question, filters and card, built from the same code. ───────────
 (function example() {
