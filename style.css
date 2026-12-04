@@ -677,3 +677,23 @@ footer.site { margin-top: 0; border-top: 1px solid var(--line); background: var(
 /* "Powered by HAPPZ AI" (D-4Dec-HAPPZAI): the line under the hero headline. */
 .powered { display: inline-flex; align-items: center; gap: 8px; margin: 4px 0 18px; font-size: 15px; font-weight: 700; letter-spacing: .02em; color: #fff; }
 .powered .icon { width: 18px; height: 18px; color: var(--cyan); }
+
+/* Hero: one real local search under the headline (review, 4 Dec 2026). */
+.hero-ask { max-width: 620px; margin: 6px auto 22px; text-align: left; background: rgba(16,7,42,.72); border: 1px solid rgba(255,255,255,.22); border-radius: 18px; padding: 14px 16px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: #fff; }
+.hero-ask .q { display: flex; gap: 10px; align-items: center; font-weight: 600; font-size: 16px; padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.1); }
+.hero-ask .q .icon { width: 18px; height: 18px; color: var(--cyan); }
+.hero-ask .a { display: grid; gap: 6px; margin-top: 10px; }
+.hero-ask .hit { font-size: 14px; color: rgba(255,255,255,.85); padding: 8px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.14); }
+.hero-ask .hit b { color: #fff; margin-right: 6px; }
+.hero-ask-foot { display: block; margin: 10px 2px 0; font-size: 13px; font-weight: 700; line-height: 1.5; }
+.hero-ask-foot .icon { width: 15px; height: 15px; color: var(--cyan); vertical-align: -2px; margin-right: 6px; }
+.hero-ask-foot span { font-weight: 400; opacity: .75; }
+
+/* What you can try in the pilot (review, 4 Dec 2026). */
+.pilot-cards ul.ticks { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+.pilot-cards ul.ticks li { display: flex; gap: 8px; align-items: flex-start; font-size: 15px; line-height: 1.45; }
+.pilot-cards ul.ticks .icon { width: 18px; height: 18px; color: var(--cyan); margin-top: 2px; }
+.center-note { text-align: center; max-width: 760px; margin: 18px auto 0; }
+.center-actions { justify-content: center; margin-top: 18px; }
+
+@media (max-width: 560px) { .hide-sm { display: none; } .hero-ask .hit { font-size: 13px; } }
