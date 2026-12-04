@@ -131,7 +131,7 @@ function reasons(e, x) {
   else if (x.timeFrom) r.push(`${part(e.time)[0].toUpperCase()}${part(e.time).slice(1)}`);
   if (x.suburbs.length) r.push(`In ${e.sub}`);
   if (kinds(x).length) r.push(e.cat);
-  for (const a of x.accessibility) r.push(a);
+  for (const a of x.accessibility) r.push(`${a} (as stated by the organiser)`);
   return r;
 }
 
@@ -206,6 +206,10 @@ function render(x, opts = {}) {
     }
     und.append(button("Clear", "und-clear", () => { $("ask-q").value = ""; run(blank()); $("ask-q").focus(); }));
   }
+  if (x.accessibility.length) {
+    const silent = E.filter((e) => matches(e, { ...x, accessibility: [] }) && x.accessibility.some((a) => !(e.access || []).includes(a))).length;
+    if (silent) und.append(el("p", "und-msg", `${silent} other sample ${silent === 1 ? "event doesn\u2019t" : "events don\u2019t"} say whether ${silent === 1 ? "it has" : "they have"} ${x.accessibility.join(" or ").toLowerCase()}, so HAPPZ doesn\u2019t count ${silent === 1 ? "it" : "them"} as a match. It never guesses.`));
+  }
   if (hits.length) {
     const list = l.length ? hits : [...hits].sort((a, b) => !!b.img - !!a.img);
     const shown = l.length || opts.all ? list : list.slice(0, 3);
@@ -239,7 +243,8 @@ function render(x, opts = {}) {
 function run(x, opts) { f = x; render(x, opts); syncQuick(); }
 function show() {
   const r = $("results");
-  r.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  // On the HAPPZ AI page the demo sits in its own panel, so it only scrolls as far as needed.
+  r.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: r.dataset.inline ? "nearest" : "start" });
   r.focus({ preventScroll: true });
 }
 function ask(text, quick = null, refine = false) {
