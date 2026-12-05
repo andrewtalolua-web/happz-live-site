@@ -2,6 +2,7 @@
 // Questions are read by HAPPZ's own reader (ask-rules.js, built from the pilot's interpret.ts), so the demo
 // understands a question the same way the pilot does. The pilot then searches real, approved listings on HAPPZ's servers.
 import { interpretRules, localToday } from "./ask-rules.js";
+import { SUBURB_NEIGHBOURS } from "./suburb-neighbours.js";
 
 // ── The demo week: always read as if today were a Friday (this week's, or next week's at the weekend), so
 // "tonight", "this weekend" and "Saturday" always have sample events. The page says so.
@@ -52,7 +53,7 @@ function active(x) {
   if (x.family) l.push(["family", "Family-friendly"]);
   if (x.dateFrom) l.push(["date", x.dateLabel === "tonight" ? "Tonight" : x.dateLabel === "this weekend" ? "This weekend" : x.dateFrom === x.dateTo ? dayName(x.dateFrom) : x.dateLabel || "These dates"]);
   if (x.timeFrom && x.dateLabel !== "tonight") l.push(["time", x.timeFrom >= "17:00" ? "Evening" : x.timeFrom >= "12:00" ? "Afternoon" : "Morning"]);
-  for (const s of x.suburbs) l.push(["sub:" + s, `Near ${s}`]);
+  for (const s of x.suburbs) l.push(["sub:" + s, x.near ? `In or next to ${s}` : `In ${s}`]);
   for (const c of kinds(x)) l.push(["cat:" + c, c]);
   for (const a of x.accessibility) l.push(["acc:" + a, a]);
   return l;
@@ -65,7 +66,7 @@ function without(x, key) {
   else if (key === "family") { y.family = false; y.categories = y.categories.filter((c) => c !== "Family"); }
   else if (key === "date") Object.assign(y, { dateFrom: null, dateTo: null, dateLabel: null, timeFrom: y.dateLabel === "tonight" ? null : y.timeFrom });
   else if (key === "time") Object.assign(y, { timeFrom: null, timeTo: null });
-  else if (key.startsWith("sub:")) y.suburbs = y.suburbs.filter((s) => s !== key.slice(4));
+  else if (key.startsWith("sub:")) { y.suburbs = y.suburbs.filter((s) => s !== key.slice(4)); if (!y.suburbs.length) y.near = false; }
   else if (key.startsWith("cat:")) y.categories = y.categories.filter((c) => c !== key.slice(4));
   else if (key.startsWith("acc:")) y.accessibility = y.accessibility.filter((a) => a !== key.slice(4));
   return y;
@@ -74,7 +75,7 @@ function matches(e, x) {
   if (x.dateFrom && (e.date < x.dateFrom || e.date > x.dateTo)) return false;
   if (x.timeFrom && e.time < x.timeFrom) return false;
   if (x.timeTo && e.time >= x.timeTo) return false;
-  if (x.suburbs.length && !x.suburbs.includes(e.sub)) return false;
+  if (x.suburbs.length && !x.suburbs.includes(e.sub) && !(x.near && nextDoor(e, x))) return false;
   const k = kinds(x);
   if (k.length && !k.includes(e.cat)) return false;
   if (x.free && e.price !== 0) return false;
@@ -85,6 +86,8 @@ function matches(e, x) {
   return true;
 }
 const hasFilters = (x) => active(x).length > 0;
+// "Near Newtown": the suburbs sharing its border, from the official boundaries (as in the pilot).
+const nextDoor = (e, x) => x.suburbs.find((s) => (SUBURB_NEIGHBOURS[s] || []).includes(e.sub)) || null;
 
 // A follow-up ("Saturday only", "under $15", "what about Enmore?") changes only what it mentions.
 const FOLLOW = /^\s*(only|just|and|also|but|what about|how about|make it|instead|cheaper|under|on|in|near|at)\b|\bonly\b|\binstead\b/i;
@@ -92,7 +95,8 @@ function merge(base, n) {
   const y = structuredClone(base);
   if (n.dateFrom) Object.assign(y, { dateFrom: n.dateFrom, dateTo: n.dateTo, dateLabel: n.dateLabel, timeFrom: n.timeFrom, timeTo: n.timeTo });
   else if (n.timeFrom) Object.assign(y, { timeFrom: n.timeFrom, timeTo: n.timeTo });
-  if (n.suburbs.length) y.suburbs = n.suburbs;
+  if (n.suburbs.length) Object.assign(y, { suburbs: n.suburbs, near: n.near });
+  else if (n.near) y.near = true;
   if (kinds(n).length) y.categories = [...n.categories];
   if (n.free) y.free = true;
   if (n.maxPerPerson != null) Object.assign(y, { maxPerPerson: n.maxPerPerson, free: false });
@@ -129,7 +133,7 @@ function reasons(e, x) {
   if (x.family) r.push("Family-friendly");
   if (x.dateFrom) r.push(`${dayName(e.date)} ${part(e.time)}`);
   else if (x.timeFrom) r.push(`${part(e.time)[0].toUpperCase()}${part(e.time).slice(1)}`);
-  if (x.suburbs.length) r.push(`In ${e.sub}`);
+  if (x.suburbs.length) r.push(x.suburbs.includes(e.sub) ? `In ${e.sub}` : `In ${e.sub}, next door to ${nextDoor(e, x)}`);
   if (kinds(x).length) r.push(e.cat);
   for (const a of x.accessibility) r.push(`${a} (as stated by the organiser)`);
   return r;
@@ -157,6 +161,7 @@ function card(e, x) {
   b.append(meta);
   const r = hasFilters(x) ? reasons(e, x) : [];
   b.append(el("p", "ec-why", r.length ? "Matched: " + r.join(" · ") : e.about));
+  b.append(el("p", "ec-src", "Source: sample listing, made up for this demo"));
   const v = el("button", "ec-open", "View event");
   v.type = "button";
   v.setAttribute("aria-label", `View event: ${e.t}`);
@@ -180,7 +185,8 @@ function button(text, cls, onClick) { const b = el("button", cls, text); b.type 
 
 function render(x, opts = {}) {
   const und = $("understood"), grid = $("result-cards"), more = $("results-more");
-  const hits = E.filter((e) => matches(e, x));
+  // Near a suburb: its own events first, then next door (as the pilot does).
+  const hits = E.filter((e) => matches(e, x)).sort((a, b) => Number(x.near && !x.suburbs.includes(a.sub)) - Number(x.near && !x.suburbs.includes(b.sub)));
   $("results-h").textContent = opts.outside ? "That’s outside this demo" : heading(x);
   $("results-when").textContent = opts.outside ? "" : whenLine(x);
   und.replaceChildren();

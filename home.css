@@ -56,6 +56,9 @@
 .ec-why { margin: 10px 0 14px; font-size: 14px; line-height: 1.45; color: #5b2aa6; font-weight: 600; }
 .ec-open { align-self: flex-start; margin-top: auto; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #1a0d2e; background: transparent; color: #1a0d2e; font: 600 15px/1 var(--body); cursor: pointer; }
 .ec-open:hover, .ec-open:focus-visible { background: #1a0d2e; color: #fff; outline-color: #1a0d2e; }
+.ec-src { margin: -6px 0 14px; font-size: 13px; line-height: 1.4; color: #4a4360; }
+a.ec-open { display: inline-flex; align-items: center; text-decoration: none; }
+a.ec-open + a.ec-open { margin-top: 8px; }
 .demo-foot { margin: 18px 0 0; font-size: 13.5px; color: var(--ink-3); }
 
 /* Event details (sample) */

@@ -127,7 +127,7 @@
 .insight p.cap { margin: 14px 0 0; font-size: 13.5px; color: var(--ink-3); }
 
 /* Supply */
-.supply { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 40px; border-top: 1px solid rgba(42,24,70,.15); }
+.supply { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; margin-top: 40px; border-top: 1px solid rgba(42,24,70,.15); }
 .supply > div { padding: 28px 28px 0 0; }
 .supply > div + div { padding-left: 28px; border-left: 1px solid rgba(42,24,70,.15); }
 .supply h3 { margin-top: 10px; font-size: 20px; }
